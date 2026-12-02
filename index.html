@@ -1,106 +1,539 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>Tutorial Instalasi Windows 10 - Praktik TKJ</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKJ & Windows 10 Installation Hub</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-card: #0c0c0e;
+            --border-color: #1f1f2e;
+            --matrix-green: #00ff66;
+            --neon-blue: #00f0ff;
+            --text-main: #e0e0e0;
+            --text-muted: #888899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Matrix / Cyber Grid Background Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--matrix-green);
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--matrix-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--neon-blue);
+            color: var(--bg-deep);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 8% 60px 8%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--matrix-green);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        /* About TKJ Grid */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 10px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--matrix-green);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 255, 102, 0.1);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--matrix-green);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Windows 10 Installation Steps */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-item {
+            background: var(--bg-card);
+            border-left: 4px solid var(--neon-blue);
+            padding: 20px 25px;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .step-num {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .step-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Dynamic Form & Simulated SQL Database View */
+        .db-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media(max-width: 900px) {
+            .db-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-main);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 8px rgba(0, 255, 102, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--matrix-green);
+            border: none;
+            color: var(--bg-deep);
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 0 15px var(--matrix-green);
+        }
+
+        /* Database Terminal Log View */
+        .database-view {
+            background: #020203;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .db-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: var(--matrix-green);
+            font-size: 0.9rem;
+        }
+
+        .db-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .db-table th, .db-table td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #111;
+        }
+
+        .db-table th {
+            color: var(--neon-blue);
+        }
+
+        .db-table td {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>Tutorial Praktik TKJ: Instalasi Sistem Operasi Windows 10</h1>
-    <p>Panduan instalasi bersih (Clean Install) Windows 10 menggunakan Flashdisk Bootable.</p>
-    <hr>
-  </header>
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">
+            <!-- Ganti src dengan file logo sekolah kamu, misal: logo-sekolah.png -->
+            <img src="logo-sekolah.png" alt="Logo Sekolah" onerror="this.style.display='none';">
+            <span>TKJ & WIN10 HUB</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">Tentang TKJ</a></li>
+                <li><a href="#tutorial">Instalasi Win 10</a></li>
+                <li><a href="#database">Database (SQL)</a></li>
+            </ul>
+        </nav>
+    </header>
 
-  <section>
-    <h2>Alat dan Bahan</h2>
-    <ul>
-      <li>1 Unit PC atau Laptop</li>
-      <li>Flashdisk Bootable Windows 10 (minimal kapasitas 8 GB)</li>
-    </ul>
-  </section>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>TEKNIK KOMPUTER & JARINGAN</h1>
+        <p>Pusat Keahlian Jaringan Komputer, Troubleshooting Hardware, dan Simulasi Instalasi Sistem Operasi Windows 10 Profesional.</p>
+        <a href="#tutorial" class="btn">Mulai Eksplorasi</a>
+    </section>
 
-  <section>
-    <h2>Langkah-Langkah Instalasi</h2>
-    <ol>
-      <li>Colokkan flashdisk bootable ke port USB komputer dalam keadaan mati.</li>
-      <li>Nyalakan komputer lalu tekan tombol masuk <b>BIOS</b> secara berulang (tombol <b>F2</b>, <b>Del</b>, <b>F10</b>, atau <b>Esc</b> sesuai merek motherboard).</li>
-      <li>Buka tab <b>Boot</b>, atur <b>Boot Priority #1</b> menjadi flashdisk, lalu tekan <b>F10 -> Yes</b> untuk menyimpan dan restart.</li>
-      <li>Saat muncul tulisan <i>"Press any key to boot from USB..."</i>, tekan tombol apa saja di keyboard.</li>
-      <li>Pilih bahasa dan format waktu (<i>Indonesian</i>), klik <b>Next -> Install Now</b>.</li>
-      <li>Klik <i>"I don't have a product key"</i> (jika belum punya lisensi), pilih edisi <b>Windows 10 Pro</b>, lalu klik <b>Next</b>.</li>
-      <li>Centang <i>"I accept the license terms"</i> -> <b>Next</b> -> pilih <b>Custom: Install Windows only (advanced)</b>.</li>
-      <li>Atur partisi penyimpanan (klik <b>New</b> untuk membuat partisi sistem baru), pilih partisi utama lalu klik <b>Next</b>.</li>
-      <li>Tunggu proses penyalinan file hingga selesai dan komputer restart otomatis (cabut flashdisk saat restart).</li>
-      <li>Selesaikan pengaturan awal (wilayah, keyboard, nama user, dan password) hingga masuk ke tampilan Desktop.</li>
-    </ol>
-  </section>
+    <!-- Tentang TKJ Section -->
+    <section id="about">
+        <h2 class="section-title"><i class="fas fa-network-wired"></i> Kompetensi TKJ</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <i class="fas fa-server"></i>
+                <h3>Administrasi Server</h3>
+                <p>Mempelajari konfigurasi server lokal maupun cloud, manajemen domain, DHCP, DNS, dan keamanan jaringan tingkat lanjut.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-tools"></i>
+                <h3>Perbaikan PC & Laptop</h3>
+                <p>Analisis kerusakan perangkat keras (hardware), perakitan komputer, perawatan komponen, serta pemeliharaan sistem.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Instalasi Sistem Operasi</h3>
+                <p>Keahlian standar industri dalam melakukan deployment, partisi disk, instalasi driver, dan optimasi Windows 10.</p>
+            </div>
+        </div>
+    </section>
 
-  <hr>
+    <!-- Tutorial Windows 10 Installation Section -->
+    <section id="tutorial">
+        <h2 class="section-title"><i class="fas fa-desktop"></i> Panduan Instalasi Windows 10</h2>
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <h4>Pembuatan Bootable USB</h4>
+                    <p>Gunakan aplikasi Rufus untuk memasukkan file ISO Windows 10 ke dalam Flashdisk berkapasitas minimal 8GB dengan skema partisi GPT (UEFI).</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <h4>Pengaturan BIOS / UEFI</h4>
+                    <p>Nyalakan komputer, masuk ke menu BIOS (tekan F2/Del), lalu ubah *Boot Priority* agar membaca Flashdisk terlebih dahulu.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <h4>Partisi Harddisk / SSD</h4>
+                    <p>Hapus partisi lama sistem operasi sebelumnya (Drive C), buat partisi baru yang bersih untuk instalasi Windows 10 yang optimal.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">04</div>
+                <div class="step-content">
+                    <h4>Finisihing & Driver Update</h4>
+                    <p>Tunggu proses *copy files* selesai, atur akun pengguna, zona waktu, serta lakukan instalasi driver VGA, Audio, dan Network.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <section>
-    <h2>Form Pertanyaan / Komentar</h2>
-    <form id="formKomentar">
-      <label>Nama Siswa:</label><br>
-      <input type="text" id="nama" placeholder="Masukkan nama" required><br><br>
-      <label>Pertanyaan / Catatan:</label><br>
-      <textarea id="pesan" rows="3" placeholder="Tulis pertanyaan..." required></textarea><br><br>
-      <button type="submit">Kirim</button>
-    </form>
-    <p id="status"></p>
+    <!-- Dynamic SQL/Database Simulation Section -->
+    <section id="database">
+        <h2 class="section-title"><i class="fas fa-database"></i> Simulasi Database Servis & Konsultasi (SQL)</h2>
+        <div class="db-section">
+            <!-- Form Input -->
+            <div>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Kirim data permintaan servis/konsultasi instalasi Windows 10. Data akan dimasukkan secara dinamis ke dalam tabel database lokal (simulasi SQL).</p>
+                <form id="serviceForm">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="name" required placeholder="Masukkan nama Anda...">
+                    </div>
+                    <div class="form-group">
+                        <label>Layanan yang Dipilih</label>
+                        <select id="service">
+                            <option value="Instalasi Windows 10">Instalasi Windows 10</option>
+                            <option value="Troubleshooting Jaringan">Troubleshooting Jaringan</option>
+                            <option value="Perbaikan Hardware PC">Perbaikan Hardware PC</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Catatan / Spesifikasi Perangkat</label>
+                        <textarea id="notes" rows="3" placeholder="Contoh: Laptop Asus, bluescreen saat booting..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">INSERT INTO t_servis (Simpan Data)</button>
+                </form>
+            </div>
 
-    <h3>Daftar Komentar Masuk:</h3>
-    <ul id="daftarKomentar">
-      <li>Memuat komentar...</li>
-    </ul>
-  </section>
+            <!-- Simulated SQL Viewer / Table -->
+            <div class="database-view">
+                <div class="db-header">
+                    <span><i class="fas fa-terminal"></i> db_tkj_servis.sql</span>
+                    <span id="rowCount">0 rows</span>
+                </div>
+                <table class="db-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama</th>
+                            <th>Layanan</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dbTableBody">
+                        <!-- Data inserted via JS localStorage -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 
-  <footer>
-    <hr>
-    <p>&copy; 2026 Modul Praktik TKJ</p>
-  </footer>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Jurusan Teknik Komputer dan Jaringan. All Rights Reserved.</p>
+    </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const supabaseUrl = 'https://zadmspufptjdeskmkswd.supabase.co';
-    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZG1zcHVmcHRqZGVza21rc3dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNTAzODcsImV4cCI6MjExMDgyNjM4N30.d3L-PTBzxB60H_3KicO0Rka9sM-hKsgS-4IAiyP70TU';
-    const db = supabase.createClient(supabaseUrl, supabaseKey);
+    <!-- JavaScript for Simulated SQL (localStorage) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("serviceForm");
+            const dbTableBody = document.getElementById("dbTableBody");
+            const rowCount = document.getElementById("rowCount");
 
-    async function muatKomentar() {
-      const daftarEl = document.getElementById('daftarKomentar');
-      const { data, error } = await db.from('komentar').select('*').order('id', { ascending: false });
+            // Load data from localStorage (Simulated SQL Table)
+            function loadDatabase() {
+                let records = JSON.parse(localStorage.getItem("tkj_servis_db")) || [];
+                dbTableBody.innerHTML = "";
+                
+                if (records.length === 0) {
+                    dbTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#555;">Tabel kosong (0 records)</td></tr>`;
+                    rowCount.innerText = "0 rows";
+                    return;
+                }
 
-      if (error) { daftarEl.innerHTML = '<li>Error: ' + error.message + '</li>'; return; }
-      if (data.length === 0) { daftarEl.innerHTML = '<li>Belum ada komentar.</li>'; return; }
+                records.forEach((rec, index) => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>#${index + 1}</td>
+                        <td>${rec.name}</td>
+                        <td>${rec.service}</td>
+                        <td>${rec.time}</td>
+                    `;
+                    dbTableBody.appendChild(tr);
+                });
+                rowCount.innerText = `${records.length} rows`;
+            }
 
-      daftarEl.innerHTML = '';
-      data.forEach(item => {
-        const li = document.createElement('li');
-        li.innerHTML = `<b>${item.nama}</b>: ${item.pesan}`;
-        daftarEl.appendChild(li);
-      });
-    }
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("name").value;
+                const service = document.getElementById("service").value;
+                const time = new Date().toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
-    document.getElementById('formKomentar').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const namaInput = document.getElementById('nama').value;
-      const pesanInput = document.getElementById('pesan').value;
-      const statusTeks = document.getElementById('status');
+                let records = JSON.parse(localStorage.getItem("tkj_servis_db")) || [];
+                records.push({ name, service, time });
+                localStorage.setItem("tkj_servis_db", JSON.stringify(records));
 
-      statusTeks.innerText = "Mengirim data...";
-      const { error } = await db.from('komentar').insert([{ nama: namaInput, pesan: pesanInput }]);
+                form.reset();
+                loadDatabase();
+            });
 
-      if (error) {
-        statusTeks.innerText = "Gagal mengirim: " + error.message;
-      } else {
-        statusTeks.innerText = "Berhasil! Komentar tersimpan.";
-        document.getElementById('formKomentar').reset();
-        muatKomentar();
-      }
-    });
-
-    muatKomentar();
-  </script>
-
+            loadDatabase();
+        });
+    </script>
 </body>
 </html>
