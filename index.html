@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TKJ & Windows 10 Installation Hub</title>
+    <title>Company Profile TKJ & Windows 10 Installation Hub</title>
     <!-- Google Fonts & FontAwesome -->
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -33,18 +33,18 @@
             overflow-x: hidden;
         }
 
-        /* Matrix / Cyber Grid Background Effect */
+        /* Matrix Cyber Background Grid */
         body::before {
             content: "";
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+            background: linear-gradient(rgba(0, 255, 102, 0.015) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 255, 102, 0.015) 1px, transparent 1px);
             background-size: 30px 30px;
             z-index: -1;
         }
 
-        /* Header / Navbar */
+        /* Navbar */
         header {
             position: fixed;
             top: 0; left: 0; width: 100%;
@@ -63,11 +63,12 @@
             align-items: center;
             gap: 12px;
             font-family: 'Share Tech Mono', monospace;
-            font-size: 1.2rem;
-            color: var(--neon-blue);
-            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+            font-size: 1.1rem;
+            color: var(--matrix-green);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
         }
 
+        /* Ubah ukuran logo sekolah di sini jika menggunakan gambar */
         .logo img {
             height: 40px;
             width: auto;
@@ -89,8 +90,8 @@
         }
 
         nav a:hover, nav a.active {
-            color: var(--matrix-green);
-            text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
         }
 
         /* Hero Section */
@@ -102,46 +103,45 @@
             align-items: center;
             text-align: center;
             padding: 0 20px;
-            position: relative;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 700;
             margin-bottom: 20px;
             background: linear-gradient(45deg, var(--matrix-green), var(--neon-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            text-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 650px;
             margin-bottom: 40px;
         }
 
         .btn {
             padding: 12px 30px;
             background: transparent;
-            border: 2px solid var(--neon-blue);
-            color: var(--neon-blue);
+            border: 2px solid var(--matrix-green);
+            color: var(--matrix-green);
             font-weight: 700;
             border-radius: 5px;
             cursor: pointer;
             transition: 0.3s;
             text-decoration: none;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
         }
 
         .btn:hover {
-            background: var(--neon-blue);
+            background: var(--matrix-green);
             color: var(--bg-deep);
-            box-shadow: 0 0 20px var(--neon-blue);
+            box-shadow: 0 0 20px var(--matrix-green);
         }
 
-        /* Sections General */
+        /* Sections */
         section {
             padding: 100px 8% 60px 8%;
             border-bottom: 1px solid var(--border-color);
@@ -151,7 +151,7 @@
             font-size: 2rem;
             margin-bottom: 40px;
             font-family: 'Share Tech Mono', monospace;
-            color: var(--matrix-green);
+            color: var(--neon-blue);
             display: flex;
             align-items: center;
             gap: 15px;
@@ -164,7 +164,7 @@
             background: var(--border-color);
         }
 
-        /* About TKJ Grid */
+        /* Cards Grid (Tentang TKJ) */
         .grid-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -177,19 +177,17 @@
             padding: 30px;
             border-radius: 10px;
             transition: 0.3s;
-            position: relative;
-            overflow: hidden;
         }
 
         .card:hover {
-            border-color: var(--matrix-green);
+            border-color: var(--neon-blue);
             transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(0, 255, 102, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.1);
         }
 
         .card i {
             font-size: 2.5rem;
-            color: var(--matrix-green);
+            color: var(--neon-blue);
             margin-bottom: 20px;
         }
 
@@ -205,7 +203,7 @@
             font-size: 0.95rem;
         }
 
-        /* Windows 10 Installation Steps */
+        /* Steps Installation */
         .steps-container {
             display: flex;
             flex-direction: column;
@@ -214,7 +212,7 @@
 
         .step-item {
             background: var(--bg-card);
-            border-left: 4px solid var(--neon-blue);
+            border-left: 4px solid var(--matrix-green);
             padding: 20px 25px;
             border-radius: 0 8px 8px 0;
             display: flex;
@@ -225,7 +223,7 @@
         .step-num {
             font-family: 'Share Tech Mono', monospace;
             font-size: 1.5rem;
-            color: var(--neon-blue);
+            color: var(--matrix-green);
             font-weight: bold;
         }
 
@@ -240,17 +238,14 @@
             font-size: 0.9rem;
         }
 
-        /* Dynamic Form & Simulated SQL Database View */
-        .db-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        @media(max-width: 900px) {
-            .db-section {
-                grid-template-columns: 1fr;
-            }
+        /* Form Database Section */
+        .db-form-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
         .form-group {
@@ -260,14 +255,14 @@
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            font-size: 0.9rem;
             color: var(--text-muted);
+            font-size: 0.9rem;
         }
 
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
             padding: 12px;
-            background: var(--bg-card);
+            background: var(--bg-deep);
             border: 1px solid var(--border-color);
             border-radius: 5px;
             color: var(--text-main);
@@ -296,48 +291,6 @@
             box-shadow: 0 0 15px var(--matrix-green);
         }
 
-        /* Database Terminal Log View */
-        .database-view {
-            background: #020203;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            font-family: 'Share Tech Mono', monospace;
-            max-height: 400px;
-            overflow-y: auto;
-        }
-
-        .db-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-            color: var(--matrix-green);
-            font-size: 0.9rem;
-        }
-
-        .db-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-        }
-
-        .db-table th, .db-table td {
-            text-align: left;
-            padding: 8px;
-            border-bottom: 1px solid #111;
-        }
-
-        .db-table th {
-            color: var(--neon-blue);
-        }
-
-        .db-table td {
-            color: var(--text-muted);
-        }
-
         /* Footer */
         footer {
             text-align: center;
@@ -353,16 +306,16 @@
     <!-- Header / Navbar -->
     <header>
         <div class="logo">
-            <!-- Ganti src dengan file logo sekolah kamu, misal: logo-sekolah.png -->
+            <!-- CARA MENGGANTI LOGO: Ubah src="logo-sekolah.png" dengan file gambar logo sekolah kamu -->
             <img src="logo-sekolah.png" alt="Logo Sekolah" onerror="this.style.display='none';">
-            <span>TKJ & WIN10 HUB</span>
+            <span>TKJ & WINDOWS 10 HUB</span>
         </div>
         <nav>
             <ul>
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">Tentang TKJ</a></li>
                 <li><a href="#tutorial">Instalasi Win 10</a></li>
-                <li><a href="#database">Database (SQL)</a></li>
+                <li><a href="#contact">Konsultasi / SQL</a></li>
             </ul>
         </nav>
     </header>
@@ -370,115 +323,91 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <h1>TEKNIK KOMPUTER & JARINGAN</h1>
-        <p>Pusat Keahlian Jaringan Komputer, Troubleshooting Hardware, dan Simulasi Instalasi Sistem Operasi Windows 10 Profesional.</p>
-        <a href="#tutorial" class="btn">Mulai Eksplorasi</a>
+        <p>Pusat Keunggulan Jaringan Komputer, Perbaikan Perangkat Keras, dan Panduan Standar Industri Instalasi Sistem Operasi Windows 10.</p>
+        <a href="#tutorial" class="btn">Lihat Materi Instalasi</a>
     </section>
 
     <!-- Tentang TKJ Section -->
     <section id="about">
-        <h2 class="section-title"><i class="fas fa-network-wired"></i> Kompetensi TKJ</h2>
+        <h2 class="section-title"><i class="fas fa-network-wired"></i> Kompetensi Jurusan TKJ</h2>
         <div class="grid-cards">
             <div class="card">
                 <i class="fas fa-server"></i>
                 <h3>Administrasi Server</h3>
-                <p>Mempelajari konfigurasi server lokal maupun cloud, manajemen domain, DHCP, DNS, dan keamanan jaringan tingkat lanjut.</p>
+                <p>Mempelajari konfigurasi server lokal maupun cloud, manajemen domain, DHCP, DNS, dan keamanan jaringan berbasis sistem operasi jaringan.</p>
             </div>
             <div class="card">
                 <i class="fas fa-tools"></i>
-                <h3>Perbaikan PC & Laptop</h3>
-                <p>Analisis kerusakan perangkat keras (hardware), perakitan komputer, perawatan komponen, serta pemeliharaan sistem.</p>
+                <h3>Troubleshooting Hardware</h3>
+                <p>Analisis kerusakan komputer, perakitan unit PC, pemeliharaan komponen, serta perawatan sistem pendingin dan kelistrikan.</p>
             </div>
             <div class="card">
                 <i class="fas fa-laptop-code"></i>
                 <h3>Instalasi Sistem Operasi</h3>
-                <p>Keahlian standar industri dalam melakukan deployment, partisi disk, instalasi driver, dan optimasi Windows 10.</p>
+                <p>Keahlian standar operasional dalam melakukan deployment sistem operasi, partisi disk struktur GPT/MBR, serta instalasi driver.</p>
             </div>
         </div>
     </section>
 
-    <!-- Tutorial Windows 10 Installation Section -->
+    <!-- Tutorial Windows 10 Section -->
     <section id="tutorial">
-        <h2 class="section-title"><i class="fas fa-desktop"></i> Panduan Instalasi Windows 10</h2>
+        <h2 class="section-title"><i class="fas fa-desktop"></i> Materi Instalasi Windows 10</h2>
         <div class="steps-container">
             <div class="step-item">
                 <div class="step-num">01</div>
                 <div class="step-content">
-                    <h4>Pembuatan Bootable USB</h4>
-                    <p>Gunakan aplikasi Rufus untuk memasukkan file ISO Windows 10 ke dalam Flashdisk berkapasitas minimal 8GB dengan skema partisi GPT (UEFI).</p>
+                    <h4>Pembuatan Bootable Flashdisk</h4>
+                    <p>Siapkan Flashdisk minimal 8GB. Gunakan software Rufus untuk memasukkan file ISO Windows 10 dengan skema partisi GPT untuk sistem UEFI modern.</p>
                 </div>
             </div>
             <div class="step-item">
                 <div class="step-num">02</div>
                 <div class="step-content">
-                    <h4>Pengaturan BIOS / UEFI</h4>
-                    <p>Nyalakan komputer, masuk ke menu BIOS (tekan F2/Del), lalu ubah *Boot Priority* agar membaca Flashdisk terlebih dahulu.</p>
+                    <h4>Pengaturan Boot Priority BIOS</h4>
+                    <p>Nyalakan komputer/laptop, tekan tombol BIOS (F2/Del/F12), lalu ubah urutan *boot* agar komputer membaca Flashdisk terlebih dahulu.</p>
                 </div>
             </div>
             <div class="step-item">
                 <div class="step-num">03</div>
                 <div class="step-content">
-                    <h4>Partisi Harddisk / SSD</h4>
-                    <p>Hapus partisi lama sistem operasi sebelumnya (Drive C), buat partisi baru yang bersih untuk instalasi Windows 10 yang optimal.</p>
+                    <h4>Partisi dan Alokasi Drive</h4>
+                    <p>Pilih partisi instalasi yang bersih. Hapus partisi sistem operasi lama (Drive C) lalu buat ruang baru untuk instalasi Windows 10 agar performa optimal.</p>
                 </div>
             </div>
             <div class="step-item">
                 <div class="step-num">04</div>
                 <div class="step-content">
-                    <h4>Finisihing & Driver Update</h4>
-                    <p>Tunggu proses *copy files* selesai, atur akun pengguna, zona waktu, serta lakukan instalasi driver VGA, Audio, dan Network.</p>
+                    <h4>Finishing & Setup Driver</h4>
+                    <p>Tunggu proses salin berkas selesai, atur wilayah, buat akun pengguna, dan lanjutkan dengan instalasi driver perangkat keras (VGA, Audio, LAN).</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Dynamic SQL/Database Simulation Section -->
-    <section id="database">
-        <h2 class="section-title"><i class="fas fa-database"></i> Simulasi Database Servis & Konsultasi (SQL)</h2>
-        <div class="db-section">
-            <!-- Form Input -->
-            <div>
-                <p style="color: var(--text-muted); margin-bottom: 20px;">Kirim data permintaan servis/konsultasi instalasi Windows 10. Data akan dimasukkan secara dinamis ke dalam tabel database lokal (simulasi SQL).</p>
-                <form id="serviceForm">
-                    <div class="form-group">
-                        <label>Nama Lengkap</label>
-                        <input type="text" id="name" required placeholder="Masukkan nama Anda...">
-                    </div>
-                    <div class="form-group">
-                        <label>Layanan yang Dipilih</label>
-                        <select id="service">
-                            <option value="Instalasi Windows 10">Instalasi Windows 10</option>
-                            <option value="Troubleshooting Jaringan">Troubleshooting Jaringan</option>
-                            <option value="Perbaikan Hardware PC">Perbaikan Hardware PC</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Catatan / Spesifikasi Perangkat</label>
-                        <textarea id="notes" rows="3" placeholder="Contoh: Laptop Asus, bluescreen saat booting..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit">INSERT INTO t_servis (Simpan Data)</button>
-                </form>
-            </div>
-
-            <!-- Simulated SQL Viewer / Table -->
-            <div class="database-view">
-                <div class="db-header">
-                    <span><i class="fas fa-terminal"></i> db_tkj_servis.sql</span>
-                    <span id="rowCount">0 rows</span>
+    <!-- Form Database / SQL Section -->
+    <section id="contact">
+        <h2 class="section-title"><i class="fas fa-database"></i> Form Registrasi Servis / Konsultasi (SQL Backend)</h2>
+        <div class="db-form-container">
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">Data dari form ini akan dikirim dan disimpan secara permanen ke dalam tabel database MySQL melalui file PHP.</p>
+            <form action="simpan.php" method="POST">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="nama" required placeholder="Masukkan nama Anda...">
                 </div>
-                <table class="db-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nama</th>
-                            <th>Layanan</th>
-                            <th>Waktu</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dbTableBody">
-                        <!-- Data inserted via JS localStorage -->
-                    </tbody>
-                </table>
-            </div>
+                <div class="form-group">
+                    <label>Pilihan Layanan</label>
+                    <select name="layanan">
+                        <option value="Instalasi Windows 10">Instalasi Windows 10</option>
+                        <option value="Troubleshooting Jaringan">Troubleshooting Jaringan</option>
+                        <option value="Perbaikan Hardware PC">Perbaikan Hardware PC</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Catatan / Kendala Perangkat</label>
+                    <textarea name="catatan" rows="3" placeholder="Contoh: Laptop sering blue screen saat booting..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Simpan ke Database (INSERT SQL)</button>
+            </form>
         </div>
     </section>
 
@@ -487,53 +416,5 @@
         <p>&copy; 2026 Jurusan Teknik Komputer dan Jaringan. All Rights Reserved.</p>
     </footer>
 
-    <!-- JavaScript for Simulated SQL (localStorage) -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const form = document.getElementById("serviceForm");
-            const dbTableBody = document.getElementById("dbTableBody");
-            const rowCount = document.getElementById("rowCount");
-
-            // Load data from localStorage (Simulated SQL Table)
-            function loadDatabase() {
-                let records = JSON.parse(localStorage.getItem("tkj_servis_db")) || [];
-                dbTableBody.innerHTML = "";
-                
-                if (records.length === 0) {
-                    dbTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#555;">Tabel kosong (0 records)</td></tr>`;
-                    rowCount.innerText = "0 rows";
-                    return;
-                }
-
-                records.forEach((rec, index) => {
-                    const tr = document.createElement("tr");
-                    tr.innerHTML = `
-                        <td>#${index + 1}</td>
-                        <td>${rec.name}</td>
-                        <td>${rec.service}</td>
-                        <td>${rec.time}</td>
-                    `;
-                    dbTableBody.appendChild(tr);
-                });
-                rowCount.innerText = `${records.length} rows`;
-            }
-
-            form.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const name = document.getElementById("name").value;
-                const service = document.getElementById("service").value;
-                const time = new Date().toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' });
-
-                let records = JSON.parse(localStorage.getItem("tkj_servis_db")) || [];
-                records.push({ name, service, time });
-                localStorage.setItem("tkj_servis_db", JSON.stringify(records));
-
-                form.reset();
-                loadDatabase();
-            });
-
-            loadDatabase();
-        });
-    </script>
 </body>
 </html>
