@@ -3,22 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Profile TKJ & Windows 10 Installation Hub</title>
+    <title>Company Profile TKJ - Yayasan Tri Karya Pembangunan Banjar Asri</title>
     <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
             --bg-deep: #050505;
             --bg-card: #0c0c0e;
+            --bg-card-hover: #121216;
             --border-color: #1f1f2e;
             --matrix-green: #00ff66;
+            --matrix-green-dim: rgba(0, 255, 102, 0.12);
             --neon-blue: #00f0ff;
-            --text-main: #e0e0e0;
-            --text-muted: #888899;
+            --neon-blue-dim: rgba(0, 240, 255, 0.12);
+            --text-main: #e6e6eb;
+            --text-muted: #8e8ea0;
         }
 
+        /* CSS Reset */
         * {
             margin: 0;
             padding: 0;
@@ -31,390 +35,776 @@
             background-color: var(--bg-deep);
             color: var(--text-main);
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        /* Matrix Cyber Background Grid */
+        /* Matrix Cyber Background Grid & Ambient Glow */
         body::before {
             content: "";
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(0, 255, 102, 0.015) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(0, 255, 102, 0.015) 1px, transparent 1px);
-            background-size: 30px 30px;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(0, 255, 102, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+                linear-gradient(rgba(0, 255, 102, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 102, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
             z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f1f2e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--matrix-green);
         }
 
         /* Navbar */
         header {
             position: fixed;
             top: 0; left: 0; width: 100%;
-            background: rgba(5, 5, 5, 0.9);
-            backdrop-filter: blur(10px);
+            background: rgba(5, 5, 5, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
+            padding: 14px 7%;
             z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 7%;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+            border-bottom-color: rgba(0, 255, 102, 0.25);
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 1.1rem;
-            color: var(--matrix-green);
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+            gap: 14px;
         }
 
-        /* Ubah ukuran logo sekolah di sini jika menggunakan gambar */
+        .logo-wrapper {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            padding: 2px;
+            border: 1px dashed transparent;
+            transition: all 0.3s ease;
+        }
+
+        .logo-wrapper:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 240, 255, 0.06);
+        }
+
+        .logo-wrapper::after {
+            content: "\f030";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            background: var(--bg-deep);
+            color: var(--matrix-green);
+            font-size: 0.65rem;
+            padding: 3px 4px;
+            border-radius: 50%;
+            border: 1px solid var(--matrix-green);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .logo-wrapper:hover::after {
+            opacity: 1;
+        }
+
         .logo img {
-            height: 40px;
-            width: auto;
+            height: 46px;
+            width: 46px;
+            border-radius: 6px;
             object-fit: contain;
+            filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover img {
+            transform: scale(1.06);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--matrix-green);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.35);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--neon-blue);
+            letter-spacing: 0.6px;
+            font-weight: 500;
         }
 
         nav ul {
             display: flex;
             list-style: none;
-            gap: 30px;
+            gap: 28px;
         }
 
         nav a {
             color: var(--text-muted);
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: 0.3s;
+            font-size: 0.92rem;
+            position: relative;
+            padding: 6px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--neon-blue);
         }
 
         nav a:hover, nav a.active {
             color: var(--neon-blue);
-            text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--matrix-green);
+            font-size: 1.3rem;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-toggle:hover {
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
         }
 
         /* Hero Section */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
+            padding: 120px 20px 70px 20px;
+            position: relative;
+        }
+
+        .hero-badge {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-blue);
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            padding: 7px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+            background: rgba(0, 240, 255, 0.06);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--matrix-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--matrix-green);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
         }
 
         .hero h1 {
-            font-size: 3.2rem;
-            font-weight: 700;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
             margin-bottom: 20px;
-            background: linear-gradient(45deg, var(--matrix-green), var(--neon-blue));
+            line-height: 1.15;
+            background: linear-gradient(135deg, #ffffff 10%, var(--matrix-green) 55%, var(--neon-blue) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+            filter: drop-shadow(0 0 22px rgba(0, 255, 102, 0.18));
         }
 
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-muted);
-            max-width: 650px;
-            margin-bottom: 40px;
+            max-width: 680px;
+            margin-bottom: 36px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 50px;
         }
 
         .btn {
-            padding: 12px 30px;
+            padding: 13px 28px;
             background: transparent;
             border: 2px solid var(--matrix-green);
             color: var(--matrix-green);
             font-weight: 700;
-            border-radius: 5px;
+            font-size: 0.95rem;
+            border-radius: 6px;
             cursor: pointer;
-            transition: 0.3s;
+            transition: all 0.3s ease;
             text-decoration: none;
-            box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
         }
 
         .btn:hover {
             background: var(--matrix-green);
             color: var(--bg-deep);
-            box-shadow: 0 0 20px var(--matrix-green);
+            box-shadow: 0 0 24px rgba(0, 255, 102, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.12);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-blue);
+            color: var(--bg-deep);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.6);
+        }
+
+        /* Terminal System Info Box */
+        .terminal-window {
+            width: 100%;
+            max-width: 720px;
+            background: #08080a;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 255, 102, 0.06);
+        }
+
+        .terminal-header {
+            background: #111116;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-title {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .terminal-body {
+            padding: 18px 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        .terminal-body span.prompt {
+            color: var(--matrix-green);
+        }
+
+        .terminal-body span.cmd {
+            color: var(--neon-blue);
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background: var(--matrix-green);
+            vertical-align: middle;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
         }
 
         /* Sections */
         section {
-            padding: 100px 8% 60px 8%;
+            padding: 95px 7% 75px 7%;
             border-bottom: 1px solid var(--border-color);
         }
 
+        .section-header {
+            margin-bottom: 45px;
+        }
+
         .section-title {
-            font-size: 2rem;
-            margin-bottom: 40px;
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+            margin-bottom: 10px;
             font-family: 'Share Tech Mono', monospace;
             color: var(--neon-blue);
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
         }
 
         .section-title::after {
             content: "";
             flex: 1;
             height: 1px;
-            background: var(--border-color);
+            background: linear-gradient(90deg, var(--border-color), transparent);
         }
 
-        /* Cards Grid (Tentang TKJ) */
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 700px;
+        }
+
+        /* Stats Strip */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 45px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 22px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 18px rgba(0, 255, 102, 0.1);
+        }
+
+        .stat-number {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--matrix-green);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* Cards Grid (Tentang TKJ dengan Fitur Ganti Foto Kartu) */
         .grid-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
         }
 
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            padding: 30px;
-            border-radius: 10px;
-            transition: 0.3s;
+            padding: 32px;
+            border-radius: 12px;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue));
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .card:hover {
-            border-color: var(--neon-blue);
-            transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.1);
+            background: var(--bg-card-hover);
+            border-color: rgba(0, 240, 255, 0.5);
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
         }
 
-        .card i {
-            font-size: 2.5rem;
-            color: var(--neon-blue);
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+            overflow: hidden;
             margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card-img-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-img-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--matrix-green);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            gap: 6px;
+        }
+
+        .card-img-wrapper:hover .card-img-overlay {
+            opacity: 1;
         }
 
         .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
             color: var(--text-main);
         }
 
         .card p {
             color: var(--text-muted);
-            line-height: 1.6;
-            font-size: 0.95rem;
+            line-height: 1.65;
+            font-size: 0.94rem;
+            margin-bottom: 18px;
         }
 
-        /* Steps Installation */
-        .steps-container {
+        .card-tags {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        .step-item {
-            background: var(--bg-card);
-            border-left: 4px solid var(--matrix-green);
-            padding: 20px 25px;
-            border-radius: 0 8px 8px 0;
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-        }
-
-        .step-num {
+        .tag {
             font-family: 'Share Tech Mono', monospace;
-            font-size: 1.5rem;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: rgba(0, 255, 102, 0.08);
             color: var(--matrix-green);
-            font-weight: bold;
-        }
-
-        .step-content h4 {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            color: var(--text-main);
-        }
-
-        .step-content p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Form Database Section */
-        .db-form-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 40px;
-            border-radius: 10px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            background: var(--bg-deep);
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-            color: var(--text-main);
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--matrix-green);
-            box-shadow: 0 0 8px rgba(0, 255, 102, 0.2);
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 12px;
-            background: var(--matrix-green);
-            border: none;
-            color: var(--bg-deep);
-            font-weight: bold;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-submit:hover {
-            box-shadow: 0 0 15px var(--matrix-green);
+            border: 1px solid rgba(0, 255, 102, 0.2);
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 30px;
+            padding: 36px 20px;
             color: var(--text-muted);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            background: #040405;
+        }
+
+        footer span {
+            color: var(--matrix-green);
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 12px 5%; }
+            .menu-toggle { display: block; }
+            nav {
+                position: absolute;
+                top: 100%; left: 0; width: 100%;
+                background: rgba(8, 8, 12, 0.97);
+                border-bottom: 1px solid var(--border-color);
+                max-height: 0; overflow: hidden;
+                transition: max-height 0.35s ease;
+            }
+            nav.open { max-height: 300px; }
+            nav ul { flex-direction: column; padding: 20px 6%; gap: 16px; }
         }
     </style>
 </head>
 <body>
 
     <!-- Header / Navbar -->
-    <header>
+    <header id="navbar">
         <div class="logo">
-            <!-- CARA MENGGANTI LOGO: Ubah src="logo-sekolah.png" dengan file gambar logo sekolah kamu -->
-            <img src="logo-sekolah.png" alt="Logo Sekolah" onerror="this.style.display='none';">
-            <span>TKJ & WINDOWS 10 HUB</span>
+            <!-- Klik logo untuk mengganti logo sekolah -->
+            <div class="logo-wrapper" onclick="document.getElementById('uploadLogo').click()" title="Klik untuk ganti logo sekolah">
+                <img id="schoolLogo" src="data:image/jpeg;base64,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" alt="Logo Yayasan Tri Karya Pembangunan">
+                <input type="file" id="uploadLogo" accept="image/*" style="display: none;" onchange="previewLogo(event)">
+            </div>
+            <div class="logo-text">
+                <span class="logo-title">TKJ & WINDOWS HUB</span>
+                <span class="logo-subtitle">YAYASAN TRI KARYA PEMBANGUNAN BANJAR ASRI</span>
+            </div>
         </div>
-        <nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="navMenu">
             <ul>
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">Tentang TKJ</a></li>
-                <li><a href="#tutorial">Instalasi Win 10</a></li>
-                <li><a href="#contact">Konsultasi / SQL</a></li>
+                <li><a href="#contact">Kontak</a></li>
             </ul>
         </nav>
     </header>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            YAYASAN TRI KARYA PEMBANGUNAN • BANJAR ASRI
+        </div>
         <h1>TEKNIK KOMPUTER & JARINGAN</h1>
-        <p>Pusat Keunggulan Jaringan Komputer, Perbaikan Perangkat Keras, dan Panduan Standar Industri Instalasi Sistem Operasi Windows 10.</p>
-        <a href="#tutorial" class="btn">Lihat Materi Instalasi</a>
+        <p>Pusat Keunggulan Infrastruktur Jaringan Komputer, Perakitan & Troubleshooting Perangkat Keras, serta Panduan Standar Industri Instalasi Sistem Operasi.</p>
+        
+        <div class="hero-actions">
+            <a href="#about" class="btn"><i class="fas fa-network-wired"></i> Pelajari Kompetensi</a>
+        </div>
+
+        <!-- Simulasi Terminal Info -->
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <span class="terminal-title">root@tkj-banjarasri:~# system_status</span>
+            </div>
+            <div class="terminal-body">
+                <div><span class="prompt">tkj@ytkp-banjarasri:~$</span> <span class="cmd">neofetch --jurusan</span></div>
+                <div>> <strong>Institusi:</strong> Yayasan Tri Karya Pembangunan Banjar Asri</div>
+                <div>> <strong>Kompetensi:</strong> Network Engineering, SysAdmin, Hardware & OS Deployment</div>
+                <div>> <strong>Status:</strong> Sistem Lab & Jaringan Aktif Normal</div>
+                <div><span class="prompt">tkj@ytkp-banjarasri:~$</span> <span class="cursor-blink"></span></div>
+            </div>
+        </div>
     </section>
 
-    <!-- Tentang TKJ Section -->
+    <!-- Tentang TKJ Section dengan Fitur Ganti Foto Kartu -->
     <section id="about">
-        <h2 class="section-title"><i class="fas fa-network-wired"></i> Kompetensi Jurusan TKJ</h2>
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-network-wired"></i> Kompetensi Jurusan TKJ</h2>
+            <p class="section-subtitle">Membekali peserta didik dengan keahlian praktis berstandar industri di bidang teknologi informasi.</p>
+        </div>
+
+        <!-- Statistik Singkat Lab -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Praktik Berbasis Lab</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">UEFI/GPT</div>
+                <div class="stat-label">Standar Partisi Modern</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">TCP/IP</div>
+                <div class="stat-label">Routing & Switching</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Akses Modul Digital</div>
+            </div>
+        </div>
+
         <div class="grid-cards">
+            <!-- Kartu 1 -->
             <div class="card">
-                <i class="fas fa-server"></i>
-                <h3>Administrasi Server</h3>
-                <p>Mempelajari konfigurasi server lokal maupun cloud, manajemen domain, DHCP, DNS, dan keamanan jaringan berbasis sistem operasi jaringan.</p>
+                <div class="card-img-wrapper" onclick="triggerCardImageUpload(1)" title="Klik untuk ganti foto kartu ini">
+                    <img id="cardImg1" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="Networking">
+                    <div class="card-img-overlay">
+                        <i class="fas fa-camera"></i> Ganti Foto
+                    </div>
+                </div>
+                <input type="file" id="uploadCard1" accept="image/*" style="display:none;" onchange="previewCardImage(event, 1)">
+                <h3>Network Engineering</h3>
+                <p>Menguasai konfigurasi Router Mikrotik, Cisco Switch, manajemen bandwidth, VLAN, serta keamanan jaringan lokal maupun luas (WAN).</p>
+                <div class="card-tags">
+                    <span class="tag">Mikrotik</span>
+                    <span class="tag">Cisco</span>
+                    <span class="tag">Routing</span>
+                </div>
             </div>
-            <div class="card">
-                <i class="fas fa-tools"></i>
-                <h3>Troubleshooting Hardware</h3>
-                <p>Analisis kerusakan komputer, perakitan unit PC, pemeliharaan komponen, serta perawatan sistem pendingin dan kelistrikan.</p>
-            </div>
-            <div class="card">
-                <i class="fas fa-laptop-code"></i>
-                <h3>Instalasi Sistem Operasi</h3>
-                <p>Keahlian standar operasional dalam melakukan deployment sistem operasi, partisi disk struktur GPT/MBR, serta instalasi driver.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- Tutorial Windows 10 Section -->
-    <section id="tutorial">
-        <h2 class="section-title"><i class="fas fa-desktop"></i> Materi Instalasi Windows 10</h2>
-        <div class="steps-container">
-            <div class="step-item">
-                <div class="step-num">01</div>
-                <div class="step-content">
-                    <h4>Pembuatan Bootable Flashdisk</h4>
-                    <p>Siapkan Flashdisk minimal 8GB. Gunakan software Rufus untuk memasukkan file ISO Windows 10 dengan skema partisi GPT untuk sistem UEFI modern.</p>
+            <!-- Kartu 2 -->
+            <div class="card">
+                <div class="card-img-wrapper" onclick="triggerCardImageUpload(2)" title="Klik untuk ganti foto kartu ini">
+                    <img id="cardImg2" src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80" alt="Hardware">
+                    <div class="card-img-overlay">
+                        <i class="fas fa-camera"></i> Ganti Foto
+                    </div>
+                </div>
+                <input type="file" id="uploadCard2" accept="image/*" style="display:none;" onchange="previewCardImage(event, 2)">
+                <h3>Hardware & Troubleshooting</h3>
+                <p>Keahlian mendalam dalam perakitan PC berperforma tinggi, diagnosis kerusakan komponen, perbaikan laptop, serta perawatan periferal.</p>
+                <div class="card-tags">
+                    <span class="tag">Perakitan PC</span>
+                    <span class="tag">Diagnosis</span>
+                    <span class="tag">Maintenance</span>
                 </div>
             </div>
-            <div class="step-item">
-                <div class="step-num">02</div>
-                <div class="step-content">
-                    <h4>Pengaturan Boot Priority BIOS</h4>
-                    <p>Nyalakan komputer/laptop, tekan tombol BIOS (F2/Del/F12), lalu ubah urutan *boot* agar komputer membaca Flashdisk terlebih dahulu.</p>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">03</div>
-                <div class="step-content">
-                    <h4>Partisi dan Alokasi Drive</h4>
-                    <p>Pilih partisi instalasi yang bersih. Hapus partisi sistem operasi lama (Drive C) lalu buat ruang baru untuk instalasi Windows 10 agar performa optimal.</p>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">04</div>
-                <div class="step-content">
-                    <h4>Finishing & Setup Driver</h4>
-                    <p>Tunggu proses salin berkas selesai, atur wilayah, buat akun pengguna, dan lanjutkan dengan instalasi driver perangkat keras (VGA, Audio, LAN).</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Form Database / SQL Section -->
-    <section id="contact">
-        <h2 class="section-title"><i class="fas fa-database"></i> Form Registrasi Servis / Konsultasi (SQL Backend)</h2>
-        <div class="db-form-container">
-            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">Data dari form ini akan dikirim dan disimpan secara permanen ke dalam tabel database MySQL melalui file PHP.</p>
-            <form action="simpan.php" method="POST">
-                <div class="form-group">
-                    <label>Nama Lengkap</label>
-                    <input type="text" name="nama" required placeholder="Masukkan nama Anda...">
+            <!-- Kartu 3 -->
+            <div class="card">
+                <div class="card-img-wrapper" onclick="triggerCardImageUpload(3)" title="Klik untuk ganti foto kartu ini">
+                    <img id="cardImg3" src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80" alt="OS Deployment">
+                    <div class="card-img-overlay">
+                        <i class="fas fa-camera"></i> Ganti Foto
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Pilihan Layanan</label>
-                    <select name="layanan">
-                        <option value="Instalasi Windows 10">Instalasi Windows 10</option>
-                        <option value="Troubleshooting Jaringan">Troubleshooting Jaringan</option>
-                        <option value="Perbaikan Hardware PC">Perbaikan Hardware PC</option>
-                    </select>
+                <input type="file" id="uploadCard3" accept="image/*" style="display:none;" onchange="previewCardImage(event, 3)">
+                <h3>OS Deployment & Admin</h3>
+                <p>Praktik standar industri instalasi sistem operasi modern secara bersih (clean install), manajemen partisi GPT/UEFI, dan manajemen server.</p>
+                <div class="card-tags">
+                    <span class="tag">Windows 10/11</span>
+                    <span class="tag">UEFI/GPT</span>
+                    <span class="tag">SysAdmin</span>
                 </div>
-                <div class="form-group">
-                    <label>Catatan / Kendala Perangkat</label>
-                    <textarea name="catatan" rows="3" placeholder="Contoh: Laptop sering blue screen saat booting..."></textarea>
-                </div>
-                <button type="submit" class="btn-submit">Simpan ke Database (INSERT SQL)</button>
-            </form>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Jurusan Teknik Komputer dan Jaringan. All Rights Reserved.</p>
+        <p>&copy; 2026 <span>Teknik Komputer & Jaringan</span> — Yayasan Tri Karya Pembangunan Banjar Asri. All Rights Reserved.</p>
     </footer>
 
+    <!-- JavaScript untuk Interaksi dan Ubah Foto -->
+    <script>
+        // Toggle Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Fungsi Preview & Ganti Logo
+        function previewLogo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('schoolLogo').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Fungsi Trigger Upload Foto Kartu
+        function triggerCardImageUpload(cardNum) {
+            document.getElementById('uploadCard' + cardNum).click();
+        }
+
+        // Fungsi Preview & Ganti Foto Kartu
+        function previewCardImage(event, cardNum) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('cardImg' + cardNum).src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
 </body>
 </html>
