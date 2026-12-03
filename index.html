@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Profile TKJ - Yayasan Tri Karya Pembangunan Banjar Asri</title>
+    <title>Company Profile TKJ & Windows 10 Installation Hub</title>
     <!-- Google Fonts & FontAwesome -->
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -54,56 +54,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 8%;
+            padding: 20px 8%;
             z-index: 1000;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
             color: var(--matrix-green);
             text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
         }
 
-        /* Pengaturan Tampilan Logo */
-        .logo-wrapper {
-            position: relative;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
+        /* Ubah ukuran logo sekolah di sini jika menggunakan gambar */
         .logo img {
-            height: 48px;
+            height: 40px;
             width: auto;
             object-fit: contain;
-            filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.3));
-            transition: transform 0.3s;
-        }
-
-        .logo-wrapper:hover img {
-            transform: scale(1.08);
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-title {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 1.15rem;
-            font-weight: bold;
-            color: var(--matrix-green);
-        }
-
-        .logo-subtitle {
-            font-size: 0.72rem;
-            color: var(--neon-blue);
-            letter-spacing: 0.5px;
         }
 
         nav ul {
@@ -134,17 +103,6 @@
             align-items: center;
             text-align: center;
             padding: 0 20px;
-        }
-
-        .hero-badge {
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--neon-blue);
-            border: 1px solid var(--neon-blue);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-bottom: 20px;
-            background: rgba(0, 240, 255, 0.05);
         }
 
         .hero h1 {
@@ -348,15 +306,9 @@
     <!-- Header / Navbar -->
     <header>
         <div class="logo">
-            <!-- Klik pada logo untuk memilih file gambar logo dari perangkatmu jika belum ditaruh di folder -->
-            <div class="logo-wrapper" onclick="document.getElementById('uploadLogo').click()" title="Klik untuk ganti/muat logo sekolah">
-                <img id="schoolLogo" src="logo-tkp.png" alt="Logo Yayasan Tri Karya Pembangunan" onerror="this.src='https://via.placeholder.com/48x48/0c0c0e/00ff66?text=LOGO'">
-                <input type="file" id="uploadLogo" accept="image/*" style="display: none;" onchange="previewLogo(event)">
-            </div>
-            <div class="logo-text">
-                <span class="logo-title">TKJ & WINDOWS 10 HUB</span>
-                <span class="logo-subtitle">YAYASAN TRI KARYA PEMBANGUNAN BANJAR ASRI</span>
-            </div>
+            <!-- CARA MENGGANTI LOGO: Ubah src="logo-sekolah.png" dengan file gambar logo sekolah kamu -->
+            <img src="logo-sekolah.png" alt="Logo Sekolah" onerror="this.style.display='none';">
+            <span>TKJ & WINDOWS 10 HUB</span>
         </div>
         <nav>
             <ul>
@@ -370,7 +322,6 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="hero-badge">YAYASAN TRI KARYA PEMBANGUNAN • BANJAR ASRI</div>
         <h1>TEKNIK KOMPUTER & JARINGAN</h1>
         <p>Pusat Keunggulan Jaringan Komputer, Perbaikan Perangkat Keras, dan Panduan Standar Industri Instalasi Sistem Operasi Windows 10.</p>
         <a href="#tutorial" class="btn">Lihat Materi Instalasi</a>
@@ -413,7 +364,7 @@
                 <div class="step-num">02</div>
                 <div class="step-content">
                     <h4>Pengaturan Boot Priority BIOS</h4>
-                    <p>Nyalakan komputer/laptop, tekan tombol BIOS (F2/Del/F12), lalu ubah urutan <em>boot</em> agar komputer membaca Flashdisk terlebih dahulu.</p>
+                    <p>Nyalakan komputer/laptop, tekan tombol BIOS (F2/Del/F12), lalu ubah urutan *boot* agar komputer membaca Flashdisk terlebih dahulu.</p>
                 </div>
             </div>
             <div class="step-item">
@@ -427,4 +378,43 @@
                 <div class="step-num">04</div>
                 <div class="step-content">
                     <h4>Finishing & Setup Driver</h4>
-                    <p>Tunggu proses salin berkas selesai, atur wilayah, buat akun pengguna, dan lanjutkan dengan instalasi driver perangkat keras (VGA, Audio, LAN
+                    <p>Tunggu proses salin berkas selesai, atur wilayah, buat akun pengguna, dan lanjutkan dengan instalasi driver perangkat keras (VGA, Audio, LAN).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Database / SQL Section -->
+    <section id="contact">
+        <h2 class="section-title"><i class="fas fa-database"></i> Form Registrasi Servis / Konsultasi (SQL Backend)</h2>
+        <div class="db-form-container">
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">Data dari form ini akan dikirim dan disimpan secara permanen ke dalam tabel database MySQL melalui file PHP.</p>
+            <form action="simpan.php" method="POST">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="nama" required placeholder="Masukkan nama Anda...">
+                </div>
+                <div class="form-group">
+                    <label>Pilihan Layanan</label>
+                    <select name="layanan">
+                        <option value="Instalasi Windows 10">Instalasi Windows 10</option>
+                        <option value="Troubleshooting Jaringan">Troubleshooting Jaringan</option>
+                        <option value="Perbaikan Hardware PC">Perbaikan Hardware PC</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Catatan / Kendala Perangkat</label>
+                    <textarea name="catatan" rows="3" placeholder="Contoh: Laptop sering blue screen saat booting..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Simpan ke Database (INSERT SQL)</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Jurusan Teknik Komputer dan Jaringan. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
