@@ -224,13 +224,13 @@
 
         /* Hero Section */
         .hero {
-            min-height: 100vh;
+            min-height: 90vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 120px 20px 70px 20px;
+            padding: 130px 20px 80px 20px;
             position: relative;
         }
 
@@ -287,7 +287,6 @@
             gap: 16px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-bottom: 20px;
         }
 
         .btn {
@@ -312,6 +311,18 @@
             color: var(--bg-deep);
             box-shadow: 0 0 24px rgba(0, 255, 102, 0.6);
             transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.12);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-blue);
+            color: var(--bg-deep);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.6);
         }
 
         /* Sections */
@@ -384,7 +395,7 @@
             letter-spacing: 0.8px;
         }
 
-        /* Cards Grid */
+        /* Cards Grid (Tentang TKJ + Fitur Ganti Foto) */
         .grid-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -394,7 +405,7 @@
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            padding: 32px;
+            padding: 28px;
             border-radius: 12px;
             transition: all 0.35s ease;
             position: relative;
@@ -425,7 +436,7 @@
         .card-img-wrapper {
             position: relative;
             width: 100%;
-            height: 160px;
+            height: 170px;
             border-radius: 8px;
             overflow: hidden;
             margin-bottom: 20px;
@@ -441,13 +452,13 @@
         }
 
         .card-img-wrapper:hover img {
-            transform: scale(1.05);
+            transform: scale(1.06);
         }
 
         .card-img-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.65);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -493,6 +504,378 @@
             border: 1px solid rgba(0, 255, 102, 0.2);
         }
 
+        /* Tutorial Windows 10 Layout */
+        .tutorial-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* Checklist Box */
+        .checklist-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 26px;
+            position: sticky;
+            top: 95px;
+        }
+
+        .checklist-card h3 {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--matrix-green);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist-card > p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.25s;
+            user-select: none;
+        }
+
+        .checklist-item:hover {
+            border-color: var(--neon-blue);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            accent-color: var(--matrix-green);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .checklist-item span {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            transition: 0.25s;
+        }
+
+        .checklist-item.checked span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-wrap {
+            margin-top: 16px;
+            background: var(--bg-deep);
+            border-radius: 20px;
+            height: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue));
+            transition: width 0.35s ease;
+        }
+
+        .progress-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--neon-blue);
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* Steps Accordion */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .step-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--matrix-green);
+            border-radius: 0 10px 10px 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            border-color: rgba(0, 255, 102, 0.45);
+        }
+
+        .step-header {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 16px;
+        }
+
+        .step-header-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .step-num {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.4rem;
+            color: var(--matrix-green);
+            font-weight: bold;
+            background: var(--matrix-green-dim);
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .step-header h4 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .step-toggle-icon {
+            color: var(--neon-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .step-item.active .step-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .step-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 24px;
+            border-top: 1px solid transparent;
+        }
+
+        .step-item.active .step-body {
+            max-height: 320px;
+            padding: 16px 24px 22px 24px;
+            border-top-color: var(--border-color);
+        }
+
+        .step-body p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.65;
+            margin-bottom: 10px;
+        }
+
+        .step-tip {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--neon-blue);
+            background: rgba(0, 240, 255, 0.06);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 2px solid var(--neon-blue);
+        }
+
+        /* Form & Database Log Section */
+        .db-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .db-form-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            border-radius: 12px;
+        }
+
+        .db-form-container h3 {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--matrix-green);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 0.94rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: var(--matrix-green);
+            border: none;
+            color: var(--bg-deep);
+            font-weight: 700;
+            font-size: 0.98rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* SQL Data Log Table */
+        .db-log-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            overflow-x: auto;
+        }
+
+        .db-log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .db-log-header h3 {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-blue);
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-clear-log {
+            background: transparent;
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn-clear-log:hover {
+            background: #ff4d4d;
+            color: #fff;
+        }
+
+        .sql-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .sql-table th {
+            text-align: left;
+            padding: 12px;
+            background: var(--bg-deep);
+            color: var(--matrix-green);
+            font-family: 'Share Tech Mono', monospace;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sql-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            vertical-align: top;
+        }
+
+        .sql-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge-topic {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.76rem;
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--neon-blue-dim);
+            color: var(--neon-blue);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #0c0c10;
+            border: 1px solid var(--matrix-green);
+            border-left: 5px solid var(--matrix-green);
+            color: var(--text-main);
+            padding: 14px 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 255, 102, 0.25);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.35s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -505,6 +888,16 @@
         footer span {
             color: var(--matrix-green);
             font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 960px) {
+            .tutorial-wrapper, .db-layout {
+                grid-template-columns: 1fr;
+            }
+            .checklist-card {
+                position: static;
+            }
         }
 
         @media (max-width: 768px) {
@@ -520,6 +913,7 @@
             }
             nav.open { max-height: 300px; }
             nav ul { flex-direction: column; padding: 20px 6%; gap: 16px; }
+            .logo-subtitle { font-size: 0.62rem; }
         }
     </style>
 </head>
@@ -528,12 +922,13 @@
     <!-- Header / Navbar -->
     <header id="navbar">
         <div class="logo">
+            <!-- Klik pada logo untuk ganti/muat logo sekolah -->
             <div class="logo-wrapper" onclick="document.getElementById('uploadLogo').click()" title="Klik untuk ganti logo sekolah">
-                <img id="schoolLogo" src="data:image/jpeg;base64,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" alt="Logo Yayasan Tri Karya Pembangunan">
+                <img id="schoolLogo" src="data:image/jpeg;base64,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" alt="Logo Yayasan Tri Karya Pembangunan">
                 <input type="file" id="uploadLogo" accept="image/*" style="display: none;" onchange="previewLogo(event)">
             </div>
             <div class="logo-text">
-                <span class="logo-title">TKJ & WINDOWS HUB</span>
+                <span class="logo-title">TKJ & WINDOWS 10 HUB</span>
                 <span class="logo-subtitle">YAYASAN TRI KARYA PEMBANGUNAN BANJAR ASRI</span>
             </div>
         </div>
@@ -546,7 +941,8 @@
             <ul>
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">Tentang TKJ</a></li>
-                <li><a href="#contact">Kontak</a></li>
+                <li><a href="#tutorial">Instalasi Win 10</a></li>
+                <li><a href="#contact">Konsultasi / SQL</a></li>
             </ul>
         </nav>
     </header>
@@ -558,18 +954,19 @@
             YAYASAN TRI KARYA PEMBANGUNAN • BANJAR ASRI
         </div>
         <h1>TEKNIK KOMPUTER & JARINGAN</h1>
-        <p>Pusat Keunggulan Infrastruktur Jaringan Komputer, Perakitan & Troubleshooting Perangkat Keras, serta Panduan Standar Industri Instalasi Sistem Operasi.</p>
+        <p>Pusat Keunggulan Infrastruktur Jaringan Komputer, Perakitan & Troubleshooting Perangkat Keras, serta Panduan Standar Industri Instalasi Sistem Operasi Windows 10.</p>
         
         <div class="hero-actions">
-            <a href="#about" class="btn"><i class="fas fa-network-wired"></i> Pelajari Kompetensi</a>
+            <a href="#tutorial" class="btn"><i class="fas fa-terminal"></i> Mulai Materi Instalasi</a>
+            <a href="#contact" class="btn btn-secondary"><i class="fas fa-database"></i> Konsultasi Lab TKJ</a>
         </div>
     </section>
 
-    <!-- Tentang TKJ Section dengan Fitur Ganti Foto Kartu -->
+    <!-- Tentang TKJ Section -->
     <section id="about">
         <div class="section-header">
             <h2 class="section-title"><i class="fas fa-network-wired"></i> Kompetensi Jurusan TKJ</h2>
-            <p class="section-subtitle">Membekali peserta didik dengan keahlian praktis berstandar industri di bidang teknologi informasi.</p>
+            <p class="section-subtitle">Membekali peserta didik dengan keahlian praktis berstandar industri di bidang teknologi informasi dan infrastruktur jaringan.</p>
         </div>
 
         <!-- Statistik Singkat Lab -->
@@ -649,12 +1046,197 @@
         </div>
     </section>
 
+    <!-- Materi Instalasi Windows 10 Section -->
+    <section id="tutorial">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fab fa-windows"></i> Panduan Instalasi Windows 10</h2>
+            <p class="section-subtitle">Ikuti SOP instalasi bersih (Clean Install) Windows 10 menggunakan mode UEFI & partisi GPT agar sistem berjalan optimal.</p>
+        </div>
+
+        <div class="tutorial-wrapper">
+            <!-- Checklist Persiapan Praktik -->
+            <div class="checklist-card">
+                <h3><i class="fas fa-clipboard-check"></i> Checklist Persiapan</h3>
+                <p>Centang perlengkapan sebelum memulai praktikum di laboratorium:</p>
+                
+                <label class="checklist-item">
+                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
+                    <span>Flashdisk minimal 8 GB (Kosong)</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
+                    <span>File ISO Windows 10 Original</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
+                    <span>Aplikasi Rufus (Bootable Maker)</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
+                    <span>Backup Data Penting di Drive C</span>
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
+                    <span>Kabel Power / Baterai Laptop > 50%</span>
+                </label>
+
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <div class="progress-text" id="progressText">Kesiapan Praktik: 0%</div>
+            </div>
+
+            <!-- Langkah-Langkah Instalasi (Accordion) -->
+            <div class="steps-container">
+                <div class="step-item active">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div class="step-header-left">
+                            <span class="step-num">01</span>
+                            <h4>Membuat Bootable Flashdisk dengan Rufus</h4>
+                        </div>
+                        <i class="fas fa-chevron-down step-toggle-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p>Buka aplikasi <strong>Rufus</strong>, pilih perangkat Flashdisk Anda pada kolom <em>Device</em>, lalu klik <strong>SELECT</strong> untuk memasukkan file ISO Windows 10. Pada bagian <em>Partition scheme</em> pilih <strong>GPT</strong> dengan target system <strong>UEFI (non CSM)</strong>, lalu klik START.</p>
+                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Pastikan tidak ada data penting di flashdisk karena proses ini akan memformat seluruh isi flashdisk.</div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div class="step-header-left">
+                            <span class="step-num">02</span>
+                            <h4>Mengatur Boot Priority di BIOS / UEFI</h4>
+                        </div>
+                        <i class="fas fa-chevron-down step-toggle-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p>Colokkan bootable flashdisk ke port USB komputer/laptop. Nyalakan perangkat dan tekan tombol masuk BIOS berulang kali (biasanya <strong>F2, DEL, F10, atau ESC</strong>). Masuk ke tab <strong>Boot</strong>, posisikan <em>UEFI USB Flashdisk</em> di urutan paling atas (#1), lalu tekan <strong>F10 (Save & Exit)</strong>.</p>
+                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Anda juga bisa menggunakan Boot Menu instan (F12 / F8) tanpa mengubah urutan permanen di BIOS.</div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div class="step-header-left">
+                            <span class="step-num">03</span>
+                            <h4>Konfigurasi Bahasa & Jenis Instalasi Custom</h4>
+                        </div>
+                        <i class="fas fa-chevron-down step-toggle-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p>Setelah muncul tampilan Windows Setup, atur <em>Time and currency format</em> ke <strong>Indonesian (Indonesia)</strong>, klik Next, lalu <strong>Install Now</strong>. Pilih edisi Windows 10 (misal: Windows 10 Pro), centang persetujuan lisensi, dan pilih opsi <strong>Custom: Install Windows only (advanced)</strong>.</p>
+                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Jika diminta Product Key saat instalasi, klik "I don't have a product key" untuk melanjutkan.</div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div class="step-header-left">
+                            <span class="step-num">04</span>
+                            <h4>Manajemen Partisi Harddisk / SSD</h4>
+                        </div>
+                        <i class="fas fa-chevron-down step-toggle-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p>Pada daftar partisi penyimpanan, pilih partisi sistem lama (biasanya Drive 0 Partition dengan ukuran sistem) lalu klik <strong>Delete</strong> hingga menjadi <em>Unallocated Space</em>. Klik <strong>New</strong>, tentukan kapasitas Drive C (minimal 80-100 GB), klik Apply, dan pilih partisi utama tersebut lalu klik <strong>Next</strong>.</p>
+                        <div class="step-tip"><i class="fas fa-exclamation-triangle"></i> Peringatan: Hati-hati jangan menghapus partisi Drive D (Data) jika melakukan instal ulang!</div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div class="step-header-left">
+                            <span class="step-num">05</span>
+                            <h4>Proses Copying Files & Setup OOBE</h4>
+                        </div>
+                        <i class="fas fa-chevron-down step-toggle-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p>Tunggu proses instalasi selesai hingga komputer melakukan <em>restart</em> otomatis. Cabut flashdisk saat layar mati sesaat agar tidak mengulang setup dari awal. Ikuti pengaturan awal (Region, Keyboard US, Nama Pengguna, dan Password) hingga masuk ke tampilan Desktop Windows 10.</p>
+                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Segera install driver VGA, Chipset, dan Audio setelah berhasil masuk ke Desktop.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Konsultasi / SQL Log Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-database"></i> Konsultasi & Log Praktikum TKJ</h2>
+            <p class="section-subtitle">Ajukan pertanyaan seputar jaringan atau kendala instalasi sistem operasi. Data akan tercatat langsung ke log database lokal.</p>
+        </div>
+
+        <div class="db-layout">
+            <!-- Form Input -->
+            <div class="db-form-container">
+                <h3><i class="fas fa-terminal"></i> Input Pertanyaan / Kendala</h3>
+                <form id="consultForm" onsubmit="submitConsultation(event)">
+                    <div class="form-group">
+                        <label for="studentName">Nama Lengkap / Kelas</label>
+                        <input type="text" id="studentName" placeholder="Contoh: Ahmad Fauzi - XI TKJ 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="topicSelect">Kategori Topik</label>
+                        <select id="topicSelect">
+                            <option value="Instalasi Windows 10">Instalasi Windows 10 (UEFI/GPT)</option>
+                            <option value="Jaringan & Mikrotik">Jaringan Komputer & Mikrotik</option>
+                            <option value="Hardware & Perakitan">Hardware & Troubleshooting PC</option>
+                            <option value="Server & Linux">Administrasi Server & Linux</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="messageInput">Detail Kendala / Pertanyaan</label>
+                        <textarea id="messageInput" rows="4" placeholder="Tuliskan detail error atau pertanyaan praktikum di sini..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim & Simpan ke Log</button>
+                </form>
+            </div>
+
+            <!-- Tabel Simulasi Database SQL -->
+            <div class="db-log-container">
+                <div class="db-log-header">
+                    <h3><i class="fas fa-server"></i> Log Antrean Lab (SQL_RECORDS)</h3>
+                    <button class="btn-clear-log" onclick="clearLogs()"><i class="fas fa-trash-alt"></i> Bersihkan Log</button>
+                </div>
+                <table class="sql-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama / Kelas</th>
+                            <th>Topik</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <tr>
+                            <td>#01</td>
+                            <td>Rizky Pratama - XI TKJ</td>
+                            <td><span class="badge-topic">Instalasi Windows 10</span></td>
+                            <td>Error "Windows cannot be installed to this disk (MBR/GPT)" saat memilih partisi.</td>
+                        </tr>
+                        <tr>
+                            <td>#02</td>
+                            <td>Siti Nurhaliza - XII TKJ</td>
+                            <td><span class="badge-topic">Jaringan & Mikrotik</span></td>
+                            <td>Konfigurasi DHCP Server di Winbox statusnya merah (invalid).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 <span>Teknik Komputer & Jaringan</span> — Yayasan Tri Karya Pembangunan Banjar Asri. All Rights Reserved.</p>
     </footer>
 
-    <!-- JavaScript untuk Interaksi dan Ubah Foto -->
+    <!-- JavaScript Lengkap -->
     <script>
         // Toggle Mobile Menu
         const menuToggle = document.getElementById('menuToggle');
@@ -674,6 +1256,22 @@
             }
         });
 
+        // Fungsi Notifikasi Toast
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fas fa-check-circle" style="color: var(--matrix-green);"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(120%)';
+                toast.style.transition = '0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
         // Fungsi Preview & Ganti Logo
         function previewLogo(event) {
             const file = event.target.files[0];
@@ -681,6 +1279,7 @@
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     document.getElementById('schoolLogo').src = e.target.result;
+                    showToast('Logo sekolah berhasil diperbarui!');
                 }
                 reader.readAsDataURL(file);
             }
@@ -698,9 +1297,67 @@
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     document.getElementById('cardImg' + cardNum).src = e.target.result;
+                    showToast(`Foto kartu #${cardNum} berhasil diperbarui!`);
                 }
                 reader.readAsDataURL(file);
             }
+        }
+
+        // Fungsi Checklist Persiapan Praktik
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.prep-check');
+            let checkedCount = 0;
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    cb.parentElement.classList.add('checked');
+                    checkedCount++;
+                } else {
+                    cb.parentElement.classList.remove('checked');
+                }
+            });
+
+            const percent = Math.round((checkedCount / checkboxes.length) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = `Kesiapan Praktik: ${percent}%`;
+        }
+
+        // Fungsi Accordion Langkah-Langkah Instalasi
+        function toggleStep(headerElement) {
+            const stepItem = headerElement.parentElement;
+            stepItem.classList.toggle('active');
+        }
+
+        // Fungsi Simulasi Submit Form ke Tabel SQL Log
+        let logCounter = 3;
+        function submitConsultation(event) {
+            event.preventDefault();
+            const name = document.getElementById('studentName').value;
+            const topic = document.getElementById('topicSelect').value;
+            const message = document.getElementById('messageInput').value;
+
+            const tbody = document.getElementById('logTableBody');
+            const newRow = document.createElement('tr');
+            const formattedId = logCounter < 10 ? `#0${logCounter}` : `#${logCounter}`;
+            
+            newRow.innerHTML = `
+                <td>${formattedId}</td>
+                <td>${name}</td>
+                <td><span class="badge-topic">${topic}</span></td>
+                <td>${message}</td>
+            `;
+            tbody.appendChild(newRow);
+            logCounter++;
+
+            document.getElementById('consultForm').reset();
+            showToast('Data berhasil ditambahkan ke log antrean!');
+        }
+
+        // Fungsi Bersihkan Log
+        function clearLogs() {
+            document.getElementById('logTableBody').innerHTML = '';
+            logCounter = 1;
+            showToast('Semua log berhasil dibersihkan.');
         }
     </script>
 </body>
