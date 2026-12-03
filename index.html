@@ -1,1364 +1,559 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Profile TKJ - Yayasan Tri Karya Pembangunan Banjar Asri</title>
-    <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-deep: #050505;
-            --bg-card: #0c0c0e;
-            --bg-card-hover: #121216;
-            --border-color: #1f1f2e;
-            --matrix-green: #00ff66;
-            --matrix-green-dim: rgba(0, 255, 102, 0.12);
-            --neon-blue: #00f0ff;
-            --neon-blue-dim: rgba(0, 240, 255, 0.12);
-            --text-main: #e6e6eb;
-            --text-muted: #8e8ea0;
-        }
-
-        /* CSS Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Matrix Cyber Background Grid & Ambient Glow */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: 
-                radial-gradient(circle at 15% 20%, rgba(0, 255, 102, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 85% 75%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
-                linear-gradient(rgba(0, 255, 102, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 102, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-deep);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1f1f2e;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--matrix-green);
-        }
-
-        /* Navbar */
-        header {
-            position: fixed;
-            top: 0; left: 0; width: 100%;
-            background: rgba(5, 5, 5, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 7%;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        header.scrolled {
-            padding: 10px 7%;
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
-            border-bottom-color: rgba(0, 255, 102, 0.25);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .logo-wrapper {
-            position: relative;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            padding: 2px;
-            border: 1px dashed transparent;
-            transition: all 0.3s ease;
-        }
-
-        .logo-wrapper:hover {
-            border-color: var(--neon-blue);
-            background: rgba(0, 240, 255, 0.06);
-        }
-
-        .logo-wrapper::after {
-            content: "\f030";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            bottom: -4px;
-            right: -4px;
-            background: var(--bg-deep);
-            color: var(--matrix-green);
-            font-size: 0.65rem;
-            padding: 3px 4px;
-            border-radius: 50%;
-            border: 1px solid var(--matrix-green);
-            opacity: 0;
-            transition: opacity 0.25s;
-        }
-
-        .logo-wrapper:hover::after {
-            opacity: 1;
-        }
-
-        .logo img {
-            height: 46px;
-            width: 46px;
-            border-radius: 6px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.3));
-            transition: transform 0.3s ease;
-        }
-
-        .logo-wrapper:hover img {
-            transform: scale(1.06);
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-title {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 1.15rem;
-            font-weight: bold;
-            color: var(--matrix-green);
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.35);
-            letter-spacing: 0.5px;
-        }
-
-        .logo-subtitle {
-            font-size: 0.7rem;
-            color: var(--neon-blue);
-            letter-spacing: 0.6px;
-            font-weight: 500;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 28px;
-        }
-
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            position: relative;
-            padding: 6px 0;
-            transition: color 0.3s ease;
-        }
-
-        nav a::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue));
-            transition: width 0.3s ease;
-            box-shadow: 0 0 8px var(--neon-blue);
-        }
-
-        nav a:hover, nav a.active {
-            color: var(--neon-blue);
-            text-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
-        }
-
-        nav a:hover::after, nav a.active::after {
-            width: 100%;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--matrix-green);
-            font-size: 1.3rem;
-            padding: 8px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .menu-toggle:hover {
-            border-color: var(--matrix-green);
-            box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 130px 20px 80px 20px;
-            position: relative;
-        }
-
-        .hero-badge {
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--neon-blue);
-            border: 1px solid rgba(0, 240, 255, 0.5);
-            padding: 7px 18px;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            margin-bottom: 24px;
-            background: rgba(0, 240, 255, 0.06);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--matrix-green);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--matrix-green);
-            animation: pulse 1.8s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.25); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.7; }
-        }
-
-        .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3.8rem);
-            font-weight: 800;
-            margin-bottom: 20px;
-            line-height: 1.15;
-            background: linear-gradient(135deg, #ffffff 10%, var(--matrix-green) 55%, var(--neon-blue) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 22px rgba(0, 255, 102, 0.18));
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            max-width: 680px;
-            margin-bottom: 36px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 13px 28px;
-            background: transparent;
-            border: 2px solid var(--matrix-green);
-            color: var(--matrix-green);
-            font-weight: 700;
-            font-size: 0.95rem;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
-        }
-
-        .btn:hover {
-            background: var(--matrix-green);
-            color: var(--bg-deep);
-            box-shadow: 0 0 24px rgba(0, 255, 102, 0.6);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            border-color: var(--neon-blue);
-            color: var(--neon-blue);
-            box-shadow: 0 0 12px rgba(0, 240, 255, 0.12);
-        }
-
-        .btn-secondary:hover {
-            background: var(--neon-blue);
-            color: var(--bg-deep);
-            box-shadow: 0 0 24px rgba(0, 240, 255, 0.6);
-        }
-
-        /* Sections */
-        section {
-            padding: 95px 7% 75px 7%;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .section-header {
-            margin-bottom: 45px;
-        }
-
-        .section-title {
-            font-size: clamp(1.5rem, 3vw, 2.1rem);
-            margin-bottom: 10px;
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--neon-blue);
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .section-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--border-color), transparent);
-        }
-
-        .section-subtitle {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-            max-width: 700px;
-        }
-
-        /* Stats Strip */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 45px;
-        }
-
-        .stat-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 22px;
-            text-align: center;
-            transition: 0.3s;
-        }
-
-        .stat-box:hover {
-            border-color: var(--matrix-green);
-            box-shadow: 0 0 18px rgba(0, 255, 102, 0.1);
-        }
-
-        .stat-number {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--matrix-green);
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        /* Cards Grid (Tentang TKJ + Fitur Ganti Foto) */
-        .grid-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 28px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 28px;
-            border-radius: 12px;
-            transition: all 0.35s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 3px;
-            background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(0, 240, 255, 0.5);
-            transform: translateY(-6px);
-            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .card-img-wrapper {
-            position: relative;
-            width: 100%;
-            height: 170px;
-            border-radius: 8px;
-            overflow: hidden;
-            margin-bottom: 20px;
-            border: 1px solid var(--border-color);
-            cursor: pointer;
-        }
-
-        .card-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .card-img-wrapper:hover img {
-            transform: scale(1.06);
-        }
-
-        .card-img-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.65);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--matrix-green);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.85rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            gap: 6px;
-        }
-
-        .card-img-wrapper:hover .card-img-overlay {
-            opacity: 1;
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
-            color: var(--text-main);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            line-height: 1.65;
-            font-size: 0.94rem;
-            margin-bottom: 18px;
-        }
-
-        .card-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 4px;
-            background: rgba(0, 255, 102, 0.08);
-            color: var(--matrix-green);
-            border: 1px solid rgba(0, 255, 102, 0.2);
-        }
-
-        /* Tutorial Windows 10 Layout */
-        .tutorial-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 32px;
-            align-items: start;
-        }
-
-        /* Checklist Box */
-        .checklist-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 26px;
-            position: sticky;
-            top: 95px;
-        }
-
-        .checklist-card h3 {
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--matrix-green);
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .checklist-card > p {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-        }
-
-        .checklist-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 12px;
-            background: var(--bg-deep);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            transition: 0.25s;
-            user-select: none;
-        }
-
-        .checklist-item:hover {
-            border-color: var(--neon-blue);
-        }
-
-        .checklist-item input[type="checkbox"] {
-            accent-color: var(--matrix-green);
-            width: 17px;
-            height: 17px;
-            cursor: pointer;
-        }
-
-        .checklist-item span {
-            font-size: 0.9rem;
-            color: var(--text-main);
-            transition: 0.25s;
-        }
-
-        .checklist-item.checked span {
-            text-decoration: line-through;
-            color: var(--text-muted);
-        }
-
-        .progress-bar-wrap {
-            margin-top: 16px;
-            background: var(--bg-deep);
-            border-radius: 20px;
-            height: 8px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue));
-            transition: width 0.35s ease;
-        }
-
-        .progress-text {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--neon-blue);
-            margin-top: 8px;
-            text-align: right;
-        }
-
-        /* Steps Accordion */
-        .steps-container {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .step-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--matrix-green);
-            border-radius: 0 10px 10px 0;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .step-item:hover {
-            border-color: rgba(0, 255, 102, 0.45);
-        }
-
-        .step-header {
-            padding: 20px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            gap: 16px;
-        }
-
-        .step-header-left {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .step-num {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 1.4rem;
-            color: var(--matrix-green);
-            font-weight: bold;
-            background: var(--matrix-green-dim);
-            padding: 6px 12px;
-            border-radius: 6px;
-        }
-
-        .step-header h4 {
-            font-size: 1.1rem;
-            color: var(--text-main);
-        }
-
-        .step-toggle-icon {
-            color: var(--neon-blue);
-            transition: transform 0.3s ease;
-        }
-
-        .step-item.active .step-toggle-icon {
-            transform: rotate(180deg);
-        }
-
-        .step-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease, padding 0.35s ease;
-            padding: 0 24px;
-            border-top: 1px solid transparent;
-        }
-
-        .step-item.active .step-body {
-            max-height: 320px;
-            padding: 16px 24px 22px 24px;
-            border-top-color: var(--border-color);
-        }
-
-        .step-body p {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            line-height: 1.65;
-            margin-bottom: 10px;
-        }
-
-        .step-tip {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.82rem;
-            color: var(--neon-blue);
-            background: rgba(0, 240, 255, 0.06);
-            padding: 8px 12px;
-            border-radius: 6px;
-            border-left: 2px solid var(--neon-blue);
-        }
-
-        /* Form & Database Log Section */
-        .db-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.25fr;
-            gap: 32px;
-            align-items: start;
-        }
-
-        .db-form-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 32px;
-            border-radius: 12px;
-        }
-
-        .db-form-container h3 {
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--matrix-green);
-            margin-bottom: 20px;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            font-weight: 500;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 12px 14px;
-            background: var(--bg-deep);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            color: var(--text-main);
-            font-size: 0.94rem;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--matrix-green);
-            box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 13px;
-            background: var(--matrix-green);
-            border: none;
-            color: var(--bg-deep);
-            font-weight: 700;
-            font-size: 0.98rem;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-submit:hover {
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.65);
-            transform: translateY(-2px);
-        }
-
-        /* SQL Data Log Table */
-        .db-log-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 28px;
-            overflow-x: auto;
-        }
-
-        .db-log-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .db-log-header h3 {
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--neon-blue);
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-clear-log {
-            background: transparent;
-            border: 1px solid #ff4d4d;
-            color: #ff4d4d;
-            padding: 6px 12px;
-            border-radius: 5px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-
-        .btn-clear-log:hover {
-            background: #ff4d4d;
-            color: #fff;
-        }
-
-        .sql-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
-
-        .sql-table th {
-            text-align: left;
-            padding: 12px;
-            background: var(--bg-deep);
-            color: var(--matrix-green);
-            font-family: 'Share Tech Mono', monospace;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .sql-table td {
-            padding: 12px;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-main);
-            vertical-align: top;
-        }
-
-        .sql-table tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .badge-topic {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.76rem;
-            font-family: 'Share Tech Mono', monospace;
-            background: var(--neon-blue-dim);
-            color: var(--neon-blue);
-            border: 1px solid rgba(0, 240, 255, 0.25);
-        }
-
-        /* Toast Notification */
-        .toast-container {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 2000;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .toast {
-            background: #0c0c10;
-            border: 1px solid var(--matrix-green);
-            border-left: 5px solid var(--matrix-green);
-            color: var(--text-main);
-            padding: 14px 20px;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 255, 102, 0.25);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            animation: slideIn 0.35s ease forwards;
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(120%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 36px 20px;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            background: #040405;
-        }
-
-        footer span {
-            color: var(--matrix-green);
-            font-family: 'Share Tech Mono', monospace;
-        }
-
-        /* Responsive Breakpoints */
-        @media (max-width: 960px) {
-            .tutorial-wrapper, .db-layout {
-                grid-template-columns: 1fr;
-            }
-            .checklist-card {
-                position: static;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header { padding: 12px 5%; }
-            .menu-toggle { display: block; }
-            nav {
-                position: absolute;
-                top: 100%; left: 0; width: 100%;
-                background: rgba(8, 8, 12, 0.97);
-                border-bottom: 1px solid var(--border-color);
-                max-height: 0; overflow: hidden;
-                transition: max-height 0.35s ease;
-            }
-            nav.open { max-height: 300px; }
-            nav ul { flex-direction: column; padding: 20px 6%; gap: 16px; }
-            .logo-subtitle { font-size: 0.62rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial Instalasi Windows 10 - Praktik TKJ</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070908;
+      --bg-card: #0e1310;
+      --bg-card-hover: #141c17;
+      --neon-green: #00ff66;
+      --neon-glow: rgba(0, 255, 102, 0.35);
+      --neon-subtle: rgba(0, 255, 102, 0.1);
+      --text-main: #e6f0ea;
+      --text-muted: #8a9e92;
+      --border-color: #1c2b22;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 255, 102, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 255, 102, 0.06) 0%, transparent 40%),
+        linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 35px 35px, 35px 35px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d3627;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-green);
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Header & Logo */
+    header {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(180deg, rgba(14, 19, 16, 0.9) 0%, rgba(7, 9, 8, 0.95) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 255, 102, 0.08);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+      animation: scanline 3s linear infinite;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--neon-subtle);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      animation: pulseGlow 2.5s infinite alternate;
+    }
+
+    .logo-svg {
+      width: 32px;
+      height: 32px;
+      filter: drop-shadow(0 0 6px var(--neon-green));
+    }
+
+    .brand-text {
+      text-align: left;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--neon-green);
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .brand-text small {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(90deg, #ffffff, var(--neon-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Section Styling */
+    section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: '>';
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--neon-green);
+      font-weight: 800;
+      text-shadow: 0 0 8px var(--neon-green);
+    }
+
+    /* Alat & Bahan Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .tools-grid li {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      padding: 1.2rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .tools-grid li:hover {
+      border-color: var(--neon-green);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 255, 102, 0.12);
+    }
+
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--neon-subtle);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neon-green);
+      flex-shrink: 0;
+    }
+
+    /* Langkah-Langkah List */
+    .steps-list {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .steps-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding: 1.1rem 1.2rem 1.1rem 3.8rem;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .steps-list li:hover {
+      border-color: var(--neon-green);
+      background: var(--bg-card-hover);
+      transform: translateX(6px);
+      box-shadow: -4px 0 15px rgba(0, 255, 102, 0.15);
+    }
+
+    .steps-list li::before {
+      content: counter(step-counter, decimal-leading-zero);
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--bg-dark);
+      background: var(--neon-green);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px var(--neon-glow);
+    }
+
+    b {
+      color: var(--neon-green);
+      font-weight: 600;
+    }
+
+    i {
+      color: #b8d4c3;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: rgba(0, 255, 102, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Form Styling */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: #080b09;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--neon-green);
+      box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    }
+
+    button[type="submit"] {
+      background: var(--neon-green);
+      color: #040805;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px var(--neon-glow);
+    }
+
+    button[type="submit"]:hover {
+      background: #33ff85;
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(0, 255, 102, 0.6);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    #status {
+      margin-top: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--neon-green);
+    }
+
+    /* Komentar List */
+    h3 {
+      font-size: 1.1rem;
+      margin: 2rem 0 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    #daftarKomentar {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    #daftarKomentar li {
+      background: #090d0b;
+      border-left: 3px solid var(--neon-green);
+      padding: 1rem 1.2rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.95rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding-top: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    footer span {
+      color: var(--neon-green);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 8px rgba(0, 255, 102, 0.15); }
+      to { box-shadow: 0 0 20px rgba(0, 255, 102, 0.4); }
+    }
+
+    @keyframes scanline {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header / Navbar -->
-    <header id="navbar">
-        <div class="logo">
-            <!-- Klik pada logo untuk ganti/muat logo sekolah -->
-            <div class="logo-wrapper" onclick="document.getElementById('uploadLogo').click()" title="Klik untuk ganti logo sekolah">
-                <img id="schoolLogo" src="https://psmk.jabarprov.go.id/profil-sekolah/20254602/SMKS-BANJAR-ASRI-CIMAUNG"alt="Logo Yayasan Tri Karya Pembangunan">
-                <input type="file" id="uploadLogo" accept="image/*" style="display: none;" onchange="previewLogo(event)">
-            </div>
-            <div class="logo-text">
-                <span class="logo-title">TKJ & WINDOWS 10 HUB</span>
-                <span class="logo-subtitle">YAYASAN TRI KARYA PEMBANGUNAN BANJAR ASRI</span>
-            </div>
+  <div class="container">
+    <header>
+      <!-- Logo Sekolah / Jurusan TKJ -->
+      <div class="brand-badge">
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L56 16V34C56 47.5 45.8 58.2 32 61C18.2 58.2 8 47.5 8 34V16L32 4Z" stroke="#00ff66" stroke-width="3.5" fill="rgba(0,255,102,0.1)"/>
+          <circle cx="32" cy="24" r="4" fill="#00ff66"/>
+          <circle cx="21" cy="39" r="3.5" fill="#00ff66"/>
+          <circle cx="43" cy="39" r="3.5" fill="#00ff66"/>
+          <path d="M32 24L21 39M32 24L43 39M21 39H43" stroke="#00ff66" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span>TEKNIK KOMPUTER & JARINGAN</span>
+          <small>SMK NEGERI • LABORATORIUM PRAKTIK</small>
         </div>
+      </div>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <nav id="navMenu">
-            <ul>
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">Tentang TKJ</a></li>
-                <li><a href="#tutorial">Instalasi Win 10</a></li>
-                <li><a href="#contact">Konsultasi / SQL</a></li>
-            </ul>
-        </nav>
+      <h1>Instalasi Sistem Operasi Windows 10</h1>
+      <p>Panduan instalasi bersih (Clean Install) Windows 10 menggunakan Flashdisk Bootable.</p>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            YAYASAN TRI KARYA PEMBANGUNAN • BANJAR ASRI
-        </div>
-        <h1>TEKNIK KOMPUTER & JARINGAN</h1>
-        <p>Pusat Keunggulan Infrastruktur Jaringan Komputer, Perakitan & Troubleshooting Perangkat Keras, serta Panduan Standar Industri Instalasi Sistem Operasi Windows 10.</p>
-        
-        <div class="hero-actions">
-            <a href="#tutorial" class="btn"><i class="fas fa-terminal"></i> Mulai Materi Instalasi</a>
-            <a href="#contact" class="btn btn-secondary"><i class="fas fa-database"></i> Konsultasi Lab TKJ</a>
-        </div>
+    <section class="reveal">
+      <h2>Alat dan Bahan</h2>
+      <ul class="tools-grid">
+        <li>
+          <div class="tool-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <span>1 Unit PC atau Laptop</span>
+        </li>
+        <li>
+          <div class="tool-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v10"></path>
+              <path d="M18 8l-6-6-6 6"></path>
+              <rect x="6" y="12" width="12" height="10" rx="2"></rect>
+            </svg>
+          </div>
+          <span>Flashdisk Bootable Windows 10 (minimal kapasitas 8 GB)</span>
+        </li>
+      </ul>
     </section>
 
-    <!-- Tentang TKJ Section -->
-    <section id="about">
-        <div class="section-header">
-            <h2 class="section-title"><i class="fas fa-network-wired"></i> Kompetensi Jurusan TKJ</h2>
-            <p class="section-subtitle">Membekali peserta didik dengan keahlian praktis berstandar industri di bidang teknologi informasi dan infrastruktur jaringan.</p>
-        </div>
-
-        <!-- Statistik Singkat Lab -->
-        <div class="stats-grid">
-            <div class="stat-box">
-                <div class="stat-number">100%</div>
-                <div class="stat-label">Praktik Berbasis Lab</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">UEFI/GPT</div>
-                <div class="stat-label">Standar Partisi Modern</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">TCP/IP</div>
-                <div class="stat-label">Routing & Switching</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">24/7</div>
-                <div class="stat-label">Akses Modul Digital</div>
-            </div>
-        </div>
-
-        <div class="grid-cards">
-            <!-- Kartu 1 -->
-            <div class="card">
-                <div class="card-img-wrapper" onclick="triggerCardImageUpload(1)" title="Klik untuk ganti foto kartu ini">
-                    <img id="cardImg1" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="Networking">
-                    <div class="card-img-overlay">
-                        <i class="fas fa-camera"></i> Ganti Foto
-                    </div>
-                </div>
-                <input type="file" id="uploadCard1" accept="image/*" style="display:none;" onchange="previewCardImage(event, 1)">
-                <h3>Network Engineering</h3>
-                <p>Menguasai konfigurasi Router Mikrotik, Cisco Switch, manajemen bandwidth, VLAN, serta keamanan jaringan lokal maupun luas (WAN).</p>
-                <div class="card-tags">
-                    <span class="tag">Mikrotik</span>
-                    <span class="tag">Cisco</span>
-                    <span class="tag">Routing</span>
-                </div>
-            </div>
-
-            <!-- Kartu 2 -->
-            <div class="card">
-                <div class="card-img-wrapper" onclick="triggerCardImageUpload(2)" title="Klik untuk ganti foto kartu ini">
-                    <img id="cardImg2" src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80" alt="Hardware">
-                    <div class="card-img-overlay">
-                        <i class="fas fa-camera"></i> Ganti Foto
-                    </div>
-                </div>
-                <input type="file" id="uploadCard2" accept="image/*" style="display:none;" onchange="previewCardImage(event, 2)">
-                <h3>Hardware & Troubleshooting</h3>
-                <p>Keahlian mendalam dalam perakitan PC berperforma tinggi, diagnosis kerusakan komponen, perbaikan laptop, serta perawatan periferal.</p>
-                <div class="card-tags">
-                    <span class="tag">Perakitan PC</span>
-                    <span class="tag">Diagnosis</span>
-                    <span class="tag">Maintenance</span>
-                </div>
-            </div>
-
-            <!-- Kartu 3 -->
-            <div class="card">
-                <div class="card-img-wrapper" onclick="triggerCardImageUpload(3)" title="Klik untuk ganti foto kartu ini">
-                    <img id="cardImg3" src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80" alt="OS Deployment">
-                    <div class="card-img-overlay">
-                        <i class="fas fa-camera"></i> Ganti Foto
-                    </div>
-                </div>
-                <input type="file" id="uploadCard3" accept="image/*" style="display:none;" onchange="previewCardImage(event, 3)">
-                <h3>OS Deployment & Admin</h3>
-                <p>Praktik standar industri instalasi sistem operasi modern secara bersih (clean install), manajemen partisi GPT/UEFI, dan manajemen server.</p>
-                <div class="card-tags">
-                    <span class="tag">Windows 10/11</span>
-                    <span class="tag">UEFI/GPT</span>
-                    <span class="tag">SysAdmin</span>
-                </div>
-            </div>
-        </div>
+    <section class="reveal">
+      <h2>Langkah-Langkah Instalasi</h2>
+      <ol class="steps-list">
+        <li>Colokkan flashdisk bootable ke port USB komputer dalam keadaan mati.</li>
+        <li>Nyalakan komputer lalu tekan tombol masuk <b>BIOS</b> secara berulang (tombol <b>F2</b>, <b>Del</b>, <b>F10</b>, atau <b>Esc</b> sesuai merek motherboard).</li>
+        <li>Buka tab <b>Boot</b>, atur <b>Boot Priority #1</b> menjadi flashdisk, lalu tekan <b>F10 -> Yes</b> untuk menyimpan dan restart.</li>
+        <li>Saat muncul tulisan <i>"Press any key to boot from USB..."</i>, tekan tombol apa saja di keyboard.</li>
+        <li>Pilih bahasa dan format waktu (<i>Indonesian</i>), klik <b>Next -> Install Now</b>.</li>
+        <li>Klik <i>"I don't have a product key"</i> (jika belum punya lisensi), pilih edisi <b>Windows 10 Pro</b>, lalu klik <b>Next</b>.</li>
+        <li>Centang <i>"I accept the license terms"</i> -> <b>Next</b> -> pilih <b>Custom: Install Windows only (advanced)</b>.</li>
+        <li>Atur partisi penyimpanan (klik <b>New</b> untuk membuat partisi sistem baru), pilih partisi utama lalu klik <b>Next</b>.</li>
+        <li>Tunggu proses penyalinan file hingga selesai dan komputer restart otomatis (cabut flashdisk saat restart).</li>
+        <li>Selesaikan pengaturan awal (wilayah, keyboard, nama user, dan password) hingga masuk ke tampilan Desktop.</li>
+      </ol>
     </section>
 
-    <!-- Materi Instalasi Windows 10 Section -->
-    <section id="tutorial">
-        <div class="section-header">
-            <h2 class="section-title"><i class="fab fa-windows"></i> Panduan Instalasi Windows 10</h2>
-            <p class="section-subtitle">Ikuti SOP instalasi bersih (Clean Install) Windows 10 menggunakan mode UEFI & partisi GPT agar sistem berjalan optimal.</p>
+    <section class="reveal">
+      <h2>Form Pertanyaan / Komentar</h2>
+      <form id="formKomentar">
+        <div class="form-group">
+          <label for="nama">Nama Siswa:</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap / kelas..." required>
         </div>
-
-        <div class="tutorial-wrapper">
-            <!-- Checklist Persiapan Praktik -->
-            <div class="checklist-card">
-                <h3><i class="fas fa-clipboard-check"></i> Checklist Persiapan</h3>
-                <p>Centang perlengkapan sebelum memulai praktikum di laboratorium:</p>
-                
-                <label class="checklist-item">
-                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
-                    <span>Flashdisk minimal 8 GB (Kosong)</span>
-                </label>
-                <label class="checklist-item">
-                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
-                    <span>File ISO Windows 10 Original</span>
-                </label>
-                <label class="checklist-item">
-                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
-                    <span>Aplikasi Rufus (Bootable Maker)</span>
-                </label>
-                <label class="checklist-item">
-                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
-                    <span>Backup Data Penting di Drive C</span>
-                </label>
-                <label class="checklist-item">
-                    <input type="checkbox" class="prep-check" onchange="updateProgress()">
-                    <span>Kabel Power / Baterai Laptop > 50%</span>
-                </label>
-
-                <div class="progress-bar-wrap">
-                    <div class="progress-bar-fill" id="progressBar"></div>
-                </div>
-                <div class="progress-text" id="progressText">Kesiapan Praktik: 0%</div>
-            </div>
-
-            <!-- Langkah-Langkah Instalasi (Accordion) -->
-            <div class="steps-container">
-                <div class="step-item active">
-                    <div class="step-header" onclick="toggleStep(this)">
-                        <div class="step-header-left">
-                            <span class="step-num">01</span>
-                            <h4>Membuat Bootable Flashdisk dengan Rufus</h4>
-                        </div>
-                        <i class="fas fa-chevron-down step-toggle-icon"></i>
-                    </div>
-                    <div class="step-body">
-                        <p>Buka aplikasi <strong>Rufus</strong>, pilih perangkat Flashdisk Anda pada kolom <em>Device</em>, lalu klik <strong>SELECT</strong> untuk memasukkan file ISO Windows 10. Pada bagian <em>Partition scheme</em> pilih <strong>GPT</strong> dengan target system <strong>UEFI (non CSM)</strong>, lalu klik START.</p>
-                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Pastikan tidak ada data penting di flashdisk karena proses ini akan memformat seluruh isi flashdisk.</div>
-                    </div>
-                </div>
-
-                <div class="step-item">
-                    <div class="step-header" onclick="toggleStep(this)">
-                        <div class="step-header-left">
-                            <span class="step-num">02</span>
-                            <h4>Mengatur Boot Priority di BIOS / UEFI</h4>
-                        </div>
-                        <i class="fas fa-chevron-down step-toggle-icon"></i>
-                    </div>
-                    <div class="step-body">
-                        <p>Colokkan bootable flashdisk ke port USB komputer/laptop. Nyalakan perangkat dan tekan tombol masuk BIOS berulang kali (biasanya <strong>F2, DEL, F10, atau ESC</strong>). Masuk ke tab <strong>Boot</strong>, posisikan <em>UEFI USB Flashdisk</em> di urutan paling atas (#1), lalu tekan <strong>F10 (Save & Exit)</strong>.</p>
-                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Anda juga bisa menggunakan Boot Menu instan (F12 / F8) tanpa mengubah urutan permanen di BIOS.</div>
-                    </div>
-                </div>
-
-                <div class="step-item">
-                    <div class="step-header" onclick="toggleStep(this)">
-                        <div class="step-header-left">
-                            <span class="step-num">03</span>
-                            <h4>Konfigurasi Bahasa & Jenis Instalasi Custom</h4>
-                        </div>
-                        <i class="fas fa-chevron-down step-toggle-icon"></i>
-                    </div>
-                    <div class="step-body">
-                        <p>Setelah muncul tampilan Windows Setup, atur <em>Time and currency format</em> ke <strong>Indonesian (Indonesia)</strong>, klik Next, lalu <strong>Install Now</strong>. Pilih edisi Windows 10 (misal: Windows 10 Pro), centang persetujuan lisensi, dan pilih opsi <strong>Custom: Install Windows only (advanced)</strong>.</p>
-                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Jika diminta Product Key saat instalasi, klik "I don't have a product key" untuk melanjutkan.</div>
-                    </div>
-                </div>
-
-                <div class="step-item">
-                    <div class="step-header" onclick="toggleStep(this)">
-                        <div class="step-header-left">
-                            <span class="step-num">04</span>
-                            <h4>Manajemen Partisi Harddisk / SSD</h4>
-                        </div>
-                        <i class="fas fa-chevron-down step-toggle-icon"></i>
-                    </div>
-                    <div class="step-body">
-                        <p>Pada daftar partisi penyimpanan, pilih partisi sistem lama (biasanya Drive 0 Partition dengan ukuran sistem) lalu klik <strong>Delete</strong> hingga menjadi <em>Unallocated Space</em>. Klik <strong>New</strong>, tentukan kapasitas Drive C (minimal 80-100 GB), klik Apply, dan pilih partisi utama tersebut lalu klik <strong>Next</strong>.</p>
-                        <div class="step-tip"><i class="fas fa-exclamation-triangle"></i> Peringatan: Hati-hati jangan menghapus partisi Drive D (Data) jika melakukan instal ulang!</div>
-                    </div>
-                </div>
-
-                <div class="step-item">
-                    <div class="step-header" onclick="toggleStep(this)">
-                        <div class="step-header-left">
-                            <span class="step-num">05</span>
-                            <h4>Proses Copying Files & Setup OOBE</h4>
-                        </div>
-                        <i class="fas fa-chevron-down step-toggle-icon"></i>
-                    </div>
-                    <div class="step-body">
-                        <p>Tunggu proses instalasi selesai hingga komputer melakukan <em>restart</em> otomatis. Cabut flashdisk saat layar mati sesaat agar tidak mengulang setup dari awal. Ikuti pengaturan awal (Region, Keyboard US, Nama Pengguna, dan Password) hingga masuk ke tampilan Desktop Windows 10.</p>
-                        <div class="step-tip"><i class="fas fa-lightbulb"></i> Tip: Segera install driver VGA, Chipset, dan Audio setelah berhasil masuk ke Desktop.</div>
-                    </div>
-                </div>
-            </div>
+        <div class="form-group">
+          <label for="pesan">Pertanyaan / Catatan:</label>
+          <textarea id="pesan" rows="3" placeholder="Tulis pertanyaan atau kendala saat praktik..." required></textarea>
         </div>
+        <button type="submit">
+          <span>Kirim Komentar</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+      <p id="status"></p>
+
+      <h3>Daftar Komentar Masuk:</h3>
+      <ul id="daftarKomentar">
+        <li>Memuat komentar...</li>
+      </ul>
     </section>
 
-    <!-- Konsultasi / SQL Log Section -->
-    <section id="contact">
-        <div class="section-header">
-            <h2 class="section-title"><i class="fas fa-database"></i> Konsultasi & Log Praktikum TKJ</h2>
-            <p class="section-subtitle">Ajukan pertanyaan seputar jaringan atau kendala instalasi sistem operasi. Data akan tercatat langsung ke log database lokal.</p>
-        </div>
-
-        <div class="db-layout">
-            <!-- Form Input -->
-            <div class="db-form-container">
-                <h3><i class="fas fa-terminal"></i> Input Pertanyaan / Kendala</h3>
-                <form id="consultForm" onsubmit="submitConsultation(event)">
-                    <div class="form-group">
-                        <label for="studentName">Nama Lengkap / Kelas</label>
-                        <input type="text" id="studentName" placeholder="Contoh: Ahmad Fauzi - XI TKJ 1" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="topicSelect">Kategori Topik</label>
-                        <select id="topicSelect">
-                            <option value="Instalasi Windows 10">Instalasi Windows 10 (UEFI/GPT)</option>
-                            <option value="Jaringan & Mikrotik">Jaringan Komputer & Mikrotik</option>
-                            <option value="Hardware & Perakitan">Hardware & Troubleshooting PC</option>
-                            <option value="Server & Linux">Administrasi Server & Linux</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="messageInput">Detail Kendala / Pertanyaan</label>
-                        <textarea id="messageInput" rows="4" placeholder="Tuliskan detail error atau pertanyaan praktikum di sini..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim & Simpan ke Log</button>
-                </form>
-            </div>
-
-            <!-- Tabel Simulasi Database SQL -->
-            <div class="db-log-container">
-                <div class="db-log-header">
-                    <h3><i class="fas fa-server"></i> Log Antrean Lab (SQL_RECORDS)</h3>
-                    <button class="btn-clear-log" onclick="clearLogs()"><i class="fas fa-trash-alt"></i> Bersihkan Log</button>
-                </div>
-                <table class="sql-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nama / Kelas</th>
-                            <th>Topik</th>
-                            <th>Keterangan</th>
-                        </tr>
-                    </thead>
-                    <tbody id="logTableBody">
-                        <tr>
-                            <td>#01</td>
-                            <td>Rizky Pratama - XI TKJ</td>
-                            <td><span class="badge-topic">Instalasi Windows 10</span></td>
-                            <td>Error "Windows cannot be installed to this disk (MBR/GPT)" saat memilih partisi.</td>
-                        </tr>
-                        <tr>
-                            <td>#02</td>
-                            <td>Siti Nurhaliza - XII TKJ</td>
-                            <td><span class="badge-topic">Jaringan & Mikrotik</span></td>
-                            <td>Konfigurasi DHCP Server di Winbox statusnya merah (invalid).</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- Toast Container -->
-    <div class="toast-container" id="toastContainer"></div>
-
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 <span>Teknik Komputer & Jaringan</span> — Yayasan Tri Karya Pembangunan Banjar Asri. All Rights Reserved.</p>
+      <p>&copy; 2026 <span>Modul Praktik TKJ</span> • Teknik Komputer & Jaringan</p>
     </footer>
+  </div>
 
-    <!-- JavaScript Lengkap -->
-    <script>
-        // Toggle Mobile Menu
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('open');
-        });
-
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('navbar');
-            if (window.scrollY > 40) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // Fungsi Notifikasi Toast
-        function showToast(message) {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerHTML = `<i class="fas fa-check-circle" style="color: var(--matrix-green);"></i> <span>${message}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateX(120%)';
-                toast.style.transition = '0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Animasi Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
         }
+      });
+    }, { threshold: 0.1 });
 
-        // Fungsi Preview & Ganti Logo
-        function previewLogo(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('schoolLogo').src = e.target.result;
-                    showToast('Logo sekolah berhasil diperbarui!');
-                }
-                reader.readAsDataURL(file);
-            }
-        }
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // Fungsi Trigger Upload Foto Kartu
-        function triggerCardImageUpload(cardNum) {
-            document.getElementById('uploadCard' + cardNum).click();
-        }
+    // Konfigurasi Supabase
+    const supabaseUrl = 'URL_SUPABASE_KAMU';
+    const supabaseKey = 'ANON_KEY_SUPABASE_KAMU';
+    const db = supabase.createClient(supabaseUrl, supabaseKey);
 
-        // Fungsi Preview & Ganti Foto Kartu
-        function previewCardImage(event, cardNum) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('cardImg' + cardNum).src = e.target.result;
-                    showToast(`Foto kartu #${cardNum} berhasil diperbarui!`);
-                }
-                reader.readAsDataURL(file);
-            }
-        }
+    async function muatKomentar() {
+      const daftarEl = document.getElementById('daftarKomentar');
+      const { data, error } = await db.from('komentar').select('*').order('id', { ascending: false });
 
-        // Fungsi Checklist Persiapan Praktik
-        function updateProgress() {
-            const checkboxes = document.querySelectorAll('.prep-check');
-            let checkedCount = 0;
+      if (error) { daftarEl.innerHTML = '<li>Error: ' + error.message + '</li>'; return; }
+      if (data.length === 0) { daftarEl.innerHTML = '<li>Belum ada komentar.</li>'; return; }
 
-            checkboxes.forEach(cb => {
-                if (cb.checked) {
-                    cb.parentElement.classList.add('checked');
-                    checkedCount++;
-                } else {
-                    cb.parentElement.classList.remove('checked');
-                }
-            });
+      daftarEl.innerHTML = '';
+      data.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${item.nama}</b>: ${item.pesan}`;
+        daftarEl.appendChild(li);
+      });
+    }
 
-            const percent = Math.round((checkedCount / checkboxes.length) * 100);
-            document.getElementById('progressBar').style.width = percent + '%';
-            document.getElementById('progressText').textContent = `Kesiapan Praktik: ${percent}%`;
-        }
+    document.getElementById('formKomentar').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const namaInput = document.getElementById('nama').value;
+      const pesanInput = document.getElementById('pesan').value;
+      const statusTeks = document.getElementById('status');
 
-        // Fungsi Accordion Langkah-Langkah Instalasi
-        function toggleStep(headerElement) {
-            const stepItem = headerElement.parentElement;
-            stepItem.classList.toggle('active');
-        }
+      statusTeks.innerText = "> Mengirim data...";
+      const { error } = await db.from('komentar').insert([{ nama: namaInput, pesan: pesanInput }]);
 
-        // Fungsi Simulasi Submit Form ke Tabel SQL Log
-        let logCounter = 3;
-        function submitConsultation(event) {
-            event.preventDefault();
-            const name = document.getElementById('studentName').value;
-            const topic = document.getElementById('topicSelect').value;
-            const message = document.getElementById('messageInput').value;
+      if (error) {
+        statusTeks.innerText = "> Gagal mengirim: " + error.message;
+      } else {
+        statusTeks.innerText = "> Berhasil! Komentar tersimpan.";
+        document.getElementById('formKomentar').reset();
+        muatKomentar();
+      }
+    });
 
-            const tbody = document.getElementById('logTableBody');
-            const newRow = document.createElement('tr');
-            const formattedId = logCounter < 10 ? `#0${logCounter}` : `#${logCounter}`;
-            
-            newRow.innerHTML = `
-                <td>${formattedId}</td>
-                <td>${name}</td>
-                <td><span class="badge-topic">${topic}</span></td>
-                <td>${message}</td>
-            `;
-            tbody.appendChild(newRow);
-            logCounter++;
+    muatKomentar();
+  </script>
 
-            document.getElementById('consultForm').reset();
-            showToast('Data berhasil ditambahkan ke log antrean!');
-        }
-
-        // Fungsi Bersihkan Log
-        function clearLogs() {
-            document.getElementById('logTableBody').innerHTML = '';
-            logCounter = 1;
-            showToast('Semua log berhasil dibersihkan.');
-        }
-    </script>
 </body>
 </html>
